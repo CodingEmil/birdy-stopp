@@ -1,0 +1,32 @@
+name: Play status
+
+# Started by hand: prints where each release stands on Google Play (in review, published, …). Read-only.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Google Play
+        env:
+          KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          APP: birdy.stop
+        run: |
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s)
+          head=$(printf '{"alg":"RS256","typ":"JWT"}' | b64)
+          claims=$(jq -cn --arg iss "$(jq -r .client_email <<< "$KEY")" --argjson now "$now" \
+            '{iss: $iss, scope: "https://www.googleapis.com/auth/androidpublisher", aud: "https://oauth2.googleapis.com/token", iat: $now, exp: ($now + 600)}' | b64)
+          sig=$(printf '%s.%s' "$head" "$claims" | openssl dgst -sha256 -sign <(jq -r .private_key <<< "$KEY") | b64)
+          token=$(curl -sS --fail-with-body https://oauth2.googleapis.com/token \
+            -d grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer -d "assertion=$head.$claims.$sig" | jq -r .access_token)
+          echo "::add-mask::$token"
+          for track in internal alpha production; do
+            echo "== $track"
+            curl -sS -H "Authorization: Bearer $token" \
+              "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/$APP/tracks/$track/releases" \
+              | jq -r 'if .error then "error \(.error.code): \(.error.message)" else (.releases // [])[] | "\(.releaseName): \(.releaseLifecycleState | sub("RELEASE_LIFECYCLE_STATE_"; "")) (build \([.activeArtifacts[]?.versionCode] | join(", ")))" end'
+          done
