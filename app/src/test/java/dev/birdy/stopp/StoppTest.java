@@ -152,7 +152,7 @@ public class StoppTest {
         a.findViewById(R.id.action).performClick();
         assertNull("nothing opens before the user agrees", shadowOf(a).getNextStartedActivity());
         AlertDialog d = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
-        assertEquals("Birdy Stopp uses an accessibility service", shadowOf(d).getTitle().toString());
+        assertEquals("Birdy Stop uses an accessibility service", shadowOf(d).getTitle().toString());
         d.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
         shadowOf(Looper.getMainLooper()).idle();
         assertEquals(Settings.ACTION_ACCESSIBILITY_SETTINGS, shadowOf(a).getNextStartedActivity().getAction());

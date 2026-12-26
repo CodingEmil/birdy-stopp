@@ -160,10 +160,8 @@ public class MainActivity extends Activity {
         EditText input = new EditText(this);
         input.setId(R.id.own_minutes);
         input.setHint(R.string.own_hint);
-        if (current > 0) {
-            input.setText(String.valueOf(current));
-            input.setSelection(input.length());
-        }
+        if (current > 0) input.setText(String.valueOf(current));
+        input.setSelectAllOnFocus(true); // typing replaces the old number
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setTextColor(getColor(R.color.card_ink));

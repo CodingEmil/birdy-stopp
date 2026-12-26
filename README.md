@@ -1,4 +1,4 @@
-# Birdy Stopp
+# Birdy Stop
 
 Blocks YouTube Shorts and Instagram Reels. YouTube and Instagram themselves keep working.
 
@@ -19,8 +19,8 @@ The block comes from [Birdy](https://github.com/CodingEmil/birdy-minimal), a min
 
 Download the APK from the [releases](../../releases) and install it, then:
 
-1. Open Birdy Stopp and tap **Turn on accessibility service**.
-2. Pick **Birdy Stopp** in the settings and turn it on. Done.
+1. Open Birdy Stop and tap **Turn on accessibility service**.
+2. Pick **Birdy Stop** in the settings and turn it on. Done.
 
 Android 8 and newer.
 
@@ -28,7 +28,7 @@ Android 8 and newer.
 
 **“App blocked to protect your device.”** Google Play Protect does not let apps with an accessibility service be installed from a browser or file manager. It works from a computer: `adb install birdy-stopp.apk`. A Play Store version is on its way.
 
-**The switch is greyed out.** Android does that to apps from outside the Play Store. Open the app info of Birdy Stopp, tap ⋮ at the top right, choose **Allow restricted settings** and try again.
+**The switch is greyed out.** Android does that to apps from outside the Play Store. Open the app info of Birdy Stop, tap ⋮ at the top right, choose **Allow restricted settings** and try again.
 
 **Shorts or Reels are no longer recognised.** YouTube and Instagram change their insides now and then. Please [open an issue](../../issues), ideally with the version of the app in question.
 

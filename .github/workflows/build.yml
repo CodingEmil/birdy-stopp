@@ -89,4 +89,4 @@ jobs:
           awk -v h="## $version" '$0 == h {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
           extra=(); if [[ "$version" == *-* ]]; then extra+=(--prerelease); fi
           if grep -q '[^[:space:]]' notes.md; then extra+=(--notes-file notes.md); else extra+=(--generate-notes); fi
-          gh release create "$GITHUB_REF_NAME" birdy-stopp.apk --title "Birdy Stopp $GITHUB_REF_NAME" "${extra[@]}"
+          gh release create "$GITHUB_REF_NAME" birdy-stopp.apk --title "Birdy Stop $GITHUB_REF_NAME" "${extra[@]}"

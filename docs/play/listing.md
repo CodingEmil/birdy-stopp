@@ -5,19 +5,19 @@
 **App name** (max. 30 characters)
 
 ```
-Birdy Stopp: No Short Videos
+Birdy Stop: No Reels & Shorts
 ```
 
 **Short description** (max. 80 characters)
 
 ```
-Blocks YouTube Shorts and Instagram Reels. The apps themselves keep working.
+Block YouTube Shorts and Instagram Reels, keep the rest. No ads, no tracking.
 ```
 
 **Full description**
 
 ```
-YouTube and Instagram yes, endless short videos no. Birdy Stopp leaves YouTube Shorts and Instagram Reels as soon as you open them, or only once your time for today is up. Videos, messages, stories and subscriptions stay as they are.
+YouTube and Instagram yes, endless short videos no. Birdy Stop leaves YouTube Shorts and Instagram Reels as soon as you open them, or only once your time for today is up. Videos, messages, stories and subscriptions stay as they are.
 
 HOW IT WORKS
 • Turn on the accessibility service once, done
@@ -30,9 +30,9 @@ PRIVATE
 No permissions, no internet access, no ads, no tracking, no account. Everything stays on your device.
 
 ACCESSIBILITY SERVICE
-Birdy Stopp uses Android's accessibility service (AccessibilityService) to recognise the Shorts or Reels player and leave it. It is active only in YouTube and Instagram, checks there only whether the player is open, then presses Back, and Home if needed, and shows a block screen, or closes the picture-in-picture window. It does not read texts, messages or input. You can turn it off again at any time.
+Birdy Stop uses Android's accessibility service (AccessibilityService) to recognise the Shorts or Reels player and leave it. It is active only in YouTube and Instagram, checks there only whether the player is open, then presses Back, and Home if needed, and shows a block screen, or closes the picture-in-picture window. It does not read texts, messages or input. You can turn it off again at any time.
 
-Birdy Stopp is not affiliated with or endorsed by YouTube, Google, Instagram or Meta.
+Birdy Stop is not affiliated with or endorsed by YouTube, Google, Instagram or Meta.
 ```
 
 ## Deutsch (Übersetzung, de-DE)
@@ -40,7 +40,7 @@ Birdy Stopp is not affiliated with or endorsed by YouTube, Google, Instagram or 
 **App-Name** (max. 30 Zeichen)
 
 ```
-Birdy Stopp: Kurzvideo-Sperre
+Birdy Stop: Kurzvideo-Sperre
 ```
 
 **Kurzbeschreibung** (max. 80 Zeichen)
@@ -52,7 +52,7 @@ Sperrt YouTube Shorts und Instagram Reels. Die Apps selbst bleiben nutzbar.
 **Vollständige Beschreibung**
 
 ```
-YouTube und Instagram ja, endlose Kurzvideos nein. Birdy Stopp verlässt YouTube Shorts und Instagram Reels, sobald du sie öffnest, oder erst, wenn deine Zeit für heute um ist. Videos, Nachrichten, Storys und Abos bleiben, wie sie sind.
+YouTube und Instagram ja, endlose Kurzvideos nein. Birdy Stop verlässt YouTube Shorts und Instagram Reels, sobald du sie öffnest, oder erst, wenn deine Zeit für heute um ist. Videos, Nachrichten, Storys und Abos bleiben, wie sie sind.
 
 SO FUNKTIONIERT ES
 • Einmal die Bedienungshilfe einschalten, fertig
@@ -65,7 +65,15 @@ PRIVAT
 Keine Berechtigungen, kein Internetzugriff, keine Werbung, kein Tracking, kein Konto. Alles bleibt auf deinem Gerät.
 
 BEDIENUNGSHILFE
-Birdy Stopp nutzt die Android-Bedienungshilfe (AccessibilityService), um den Shorts- bzw. Reels-Player zu erkennen und zu verlassen. Sie ist nur in YouTube und Instagram aktiv, prüft dort nur, ob der Player offen ist, drückt dann „Zurück“, bei Bedarf auch „Home“, und zeigt eine Sperrseite oder schließt das Bild-im-Bild-Fenster. Texte, Nachrichten und Eingaben liest sie nicht. Du kannst sie jederzeit wieder ausschalten.
+Birdy Stop nutzt die Android-Bedienungshilfe (AccessibilityService), um den Shorts- bzw. Reels-Player zu erkennen und zu verlassen. Sie ist nur in YouTube und Instagram aktiv, prüft dort nur, ob der Player offen ist, drückt dann „Zurück“, bei Bedarf auch „Home“, und zeigt eine Sperrseite oder schließt das Bild-im-Bild-Fenster. Texte, Nachrichten und Eingaben liest sie nicht. Du kannst sie jederzeit wieder ausschalten.
 
-Birdy Stopp gehört nicht zu YouTube, Google, Instagram oder Meta und wird von ihnen nicht unterstützt.
+Birdy Stop gehört nicht zu YouTube, Google, Instagram oder Meta und wird von ihnen nicht unterstützt.
 ```
+
+## Grafiken
+
+| Datei | Feld in der Console |
+|---|---|
+| `icon-512.png` | App-Symbol |
+| `feature-1024x500.png` | Vorstellungsgrafik |
+| `screenshot-1-…` bis `screenshot-5-…` | Screenshots für Telefon, in dieser Reihenfolge (1080 × 1920) |
