@@ -26,7 +26,7 @@ Android 8 and newer.
 
 ## Questions
 
-**“App blocked to protect your device.”** Google Play Protect does not let apps with an accessibility service be installed from a browser or file manager. It works from a computer: `adb install birdy-stopp.apk`. A Play Store version is on its way.
+**“App blocked to protect your device.”** Google Play Protect does not let apps with an accessibility service be installed from a browser or file manager. It works from a computer: `adb install birdy-stop.apk`. A Play Store version is on its way.
 
 **The switch is greyed out.** Android does that to apps from outside the Play Store. Open the app info of Birdy Stop, tap ⋮ at the top right, choose **Allow restricted settings** and try again.
 

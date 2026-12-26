@@ -25,7 +25,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
-            android:taskAffinity="birdy.stopp.block"
+            android:taskAffinity="birdy.stop.block"
             android:theme="@style/Theme.Stopp.Block" />
 
         <!-- Leaves the short-video feeds of YouTube and Instagram (see res/xml/feed_service.xml). Do not rename the

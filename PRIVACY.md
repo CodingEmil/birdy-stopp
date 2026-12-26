@@ -2,7 +2,7 @@
 
 As of 26 December 2026 · [Deutsch](#datenschutzerklärung-für-birdy-stopp)
 
-Birdy Stop is an Android app (package `birdy.stopp`) that blocks YouTube Shorts and Instagram Reels.
+Birdy Stop is an Android app (package `birdy.stop`) that blocks YouTube Shorts and Instagram Reels.
 
 **In short:** Birdy Stop sends nothing and has no internet access. Everything the app stores stays on your device.
 
@@ -36,7 +36,7 @@ Email: e43399274@gmail.com
 
 Stand: 26. Dezember 2026
 
-Birdy Stop ist eine Android-App (Paket `birdy.stopp`), die YouTube Shorts und Instagram Reels sperrt.
+Birdy Stop ist eine Android-App (Paket `birdy.stop`), die YouTube Shorts und Instagram Reels sperrt.
 
 **Kurz:** Birdy Stop sendet nichts und hat keinen Internetzugriff. Alles, was die App speichert, bleibt auf deinem Gerät.
 

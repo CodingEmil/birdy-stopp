@@ -5,7 +5,7 @@
 ## 1.0-beta.3
 
 ### Changed
-- **New name:** Birdy Stopp is now Birdy Stop.
+- **New name:** Birdy Stopp is now Birdy Stop. Android treats it as a new app: please uninstall the old beta, then install this one and switch it on again.
 
 ### Fixed
 - **Your own number of minutes:** Typing replaces the old number instead of adding to it.

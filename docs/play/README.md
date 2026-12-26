@@ -1,6 +1,6 @@
 # Birdy Stop veröffentlichen
 
-Stand der Google-Regeln: Dezember 2026. Paketname `birdy.stopp`, nach dem ersten Upload nicht mehr änderbar.
+Stand der Google-Regeln: Dezember 2026. Paketname `birdy.stop`, nach dem ersten Upload nicht mehr änderbar.
 
 ## 1. GitHub
 
@@ -9,7 +9,7 @@ Stand der Google-Regeln: Dezember 2026. Paketname `birdy.stopp`, nach dem ersten
    - `STOPP_KEYSTORE_B64`: Release-Keystore (Alias `stopp`), mit `base64 -w0` kodiert
    - `STOPP_KEYSTORE_PASSWORD`: sein Passwort
    - `PLAY_SERVICE_ACCOUNT_JSON`: Dienstkonto für den Play-Upload, dasselbe wie bei Birdy (erst nach Schritt 2)
-3. In `CHANGELOG.md` über den Einträgen einen Abschnitt `## 1.0` anlegen, committen, Tag `v1.0` setzen und pushen. Die CI legt den GitHub-Release mit APK an; das Bundle für Google Play (`birdy-stopp.aab`) liegt als Artefakt am Lauf.
+3. In `CHANGELOG.md` über den Einträgen einen Abschnitt `## 1.0` anlegen, committen, Tag `v1.0` setzen und pushen. Die CI legt den GitHub-Release mit APK an; das Bundle für Google Play (`birdy-stop.aab`) liegt als Artefakt am Lauf.
 
 ## 2. Play Console
 

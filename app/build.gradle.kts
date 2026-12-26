@@ -14,7 +14,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "birdy.stopp" // cannot change any more once the app is in the Play Console
+        applicationId = "birdy.stop" // as in the Play Console, cannot change any more
         minSdk = 26
         targetSdk = 36
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toInt() ?: 1 // grows with every CI build, so updates install

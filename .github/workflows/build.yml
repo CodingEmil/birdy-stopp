@@ -45,15 +45,15 @@ jobs:
             echo "::error::STOPP_KEYSTORE_B64 is missing, see docs/play/README.md"; exit 1
           fi
           ./gradlew lintRelease testReleaseUnitTest assembleRelease bundleRelease --no-daemon
-          mv app/build/outputs/apk/release/app-release.apk birdy-stopp.apk
-          mv app/build/outputs/bundle/release/app-release.aab birdy-stopp.aab
+          mv app/build/outputs/apk/release/app-release.apk birdy-stop.apk
+          mv app/build/outputs/bundle/release/app-release.aab birdy-stop.aab
 
       - uses: actions/upload-artifact@v7
         with:
-          name: birdy-stopp
+          name: birdy-stop
           path: |
-            birdy-stopp.apk
-            birdy-stopp.aab
+            birdy-stop.apk
+            birdy-stop.aab
 
       # Tags go to the track in the repo variable PLAY_TRACK (default: internal test). While the app is still a draft
       # in the Play Console, Google accepts only draft releases: set the variable PLAY_STATUS to "completed" after that.
@@ -72,8 +72,8 @@ jobs:
         uses: r0adkll/upload-google-play@935ef9c68bb393a8e6116b1575626a7f5be3a7fb
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: birdy.stopp
-          releaseFiles: birdy-stopp.aab
+          packageName: birdy.stop
+          releaseFiles: birdy-stop.aab
           track: ${{ inputs.play_track || vars.PLAY_TRACK || 'internal' }}
           releaseName: ${{ github.ref_name }}
           status: ${{ vars.PLAY_STATUS || 'draft' }}
@@ -89,4 +89,4 @@ jobs:
           awk -v h="## $version" '$0 == h {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
           extra=(); if [[ "$version" == *-* ]]; then extra+=(--prerelease); fi
           if grep -q '[^[:space:]]' notes.md; then extra+=(--notes-file notes.md); else extra+=(--generate-notes); fi
-          gh release create "$GITHUB_REF_NAME" birdy-stopp.apk --title "Birdy Stop $GITHUB_REF_NAME" "${extra[@]}"
+          gh release create "$GITHUB_REF_NAME" birdy-stop.apk --title "Birdy Stop $GITHUB_REF_NAME" "${extra[@]}"

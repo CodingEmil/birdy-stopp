@@ -40,7 +40,7 @@ import org.robolectric.shadows.ShadowAlertDialog;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 36)
 public class StoppTest {
-    private static final String SERVICE = "birdy.stopp/dev.birdy.stopp.FeedService";
+    private static final String SERVICE = "birdy.stop/dev.birdy.stopp.FeedService";
     private static final String BIRDY = "birdy.minimal/dev.birdy.minimal.FeedService";
     private Context app;
 
