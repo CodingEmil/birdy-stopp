@@ -5,7 +5,7 @@
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="Birdy Stopp"
+        android:label="@string/app_name"
         android:theme="@style/Theme.Stopp">
 
         <!-- clearTaskOnLaunch: opening it again shows the app, not the accessibility settings it led to. -->
@@ -33,7 +33,7 @@
         <service
             android:name=".FeedService"
             android:exported="true"
-            android:label="Birdy Stopp"
+            android:label="@string/app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />

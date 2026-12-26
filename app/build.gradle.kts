@@ -44,10 +44,13 @@ android {
         }
     }
 
-    // Checked by the CI (lintRelease). The app speaks one language and has its texts in the layouts on purpose.
+    // English by default, German as a translation; both can be picked per app in Android's settings (13 and newer).
+    androidResources.generateLocaleConfig = true
+
+    // Checked by the CI (lintRelease), missing translations included.
     lint {
         warningsAsErrors = true
-        disable += setOf("HardcodedText", "SetTextI18n", "UnusedAttribute", "RtlEnabled", "ViewConstructor",
+        disable += setOf("SetTextI18n", "UnusedAttribute", "RtlEnabled", "ViewConstructor",
                 "AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "OldTargetApi") // updates are not a build error
     }
 

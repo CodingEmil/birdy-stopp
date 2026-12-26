@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="feed_service_description">Verlässt YouTube Shorts und Instagram Reels automatisch, sofort oder wenn deine Zeit für heute um ist. Birdy Stopp schaut dafür nur in YouTube und Instagram, und dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im Bild-im-Bild-Fenster (das es dann schließt). Texte, Nachrichten und Eingaben liest es nicht.</string>
+    <string name="more">Mehr</string>
+    <string name="menu_service">Bedienungshilfe</string>
+    <string name="privacy">Datenschutz</string>
+    <string name="version">Version %s</string>
+
+    <string name="setup_title">Einmal einschalten, dann ist Ruhe.</string>
+    <string name="setup_text">Wähle in den Bedienungshilfen „Birdy Stopp“ und schalte es ein. YouTube und Instagram bleiben nutzbar.</string>
+    <string name="setup_action">Bedienungshilfe einschalten</string>
+    <string name="setup_restricted">Der Schalter ist ausgegraut</string>
+    <string name="restricted_title">So wird er frei</string>
+    <string name="restricted_text">Android sperrt den Schalter bei Apps, die nicht aus dem Play Store kommen.\n\nÖffne die App-Info, tippe oben rechts auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“. Danach lässt er sich einschalten.</string>
+    <string name="restricted_open">App-Info öffnen</string>
+    <string name="close">Schließen</string>
+
+    <string name="disclosure_title">Birdy Stopp nutzt eine Bedienungshilfe</string>
+    <string name="disclosure_text">Birdy Stopp nutzt die Android-Bedienungshilfe (AccessibilityService), um Shorts und Reels zu erkennen und zu verlassen. Sie ist nur in YouTube und Instagram aktiv und prüft dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im kleinen Bild-im-Bild-Fenster. Ist er gesperrt, drückt Birdy Stopp für dich „Zurück“, bei Bedarf auch „Home“, und zeigt seine Sperrseite. Ein Bild-im-Bild-Fenster zieht es auf „Schließen“.\n\nBirdy Stopp liest keine Texte, Kommentare, Nachrichten oder Eingaben und schaut in keine anderen Apps. Gespeichert wird nur, wie lange Shorts und Reels heute liefen, und nur auf diesem Gerät. Übertragen wird nichts.\n\nDu kannst sie jederzeit in den Bedienungshilfen wieder ausschalten.</string>
+    <string name="decline">Ablehnen</string>
+    <string name="agree">Zustimmen</string>
+
+    <string name="figure_none">Zu</string>
+    <string name="none_both">Reels und Shorts</string>
+    <string name="none_one">%s bleiben zu</string>
+    <string name="figure_free">Frei</string>
+    <string name="free_both">Reels und Shorts</string>
+    <string name="free_one">%s ohne Sperre</string>
+    <string name="birdy_too">Der Birdy-Launcher sperrt hier auch schon. Eine von beiden Bedienungshilfen reicht.</string>
+
+    <string name="feed_name">%s, Minuten am Tag</string>
+    <string name="feed_left" tools:ignore="PluralsCandidate">noch %d</string>
+    <string name="feed_used_up">heute um</string>
+    <string name="feed_free">ohne Sperre</string>
+    <string name="choice_none">Zu</string>
+    <string name="choice_none_description">Immer gesperrt</string>
+    <string name="choice_other">Andere Zeit</string>
+    <string name="choice_free_description">Nicht gesperrt, ändern</string>
+    <string name="choice_own_description">%s, ändern</string>
+    <string name="own_title">Wie viele Minuten %s am Tag?</string>
+    <string name="own_hint">Minuten</string>
+    <string name="own_free">Nicht sperren</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="save">Speichern</string>
+
+    <string name="block_title_none">%s bleiben zu.</string>
+    <string name="block_text_none">Du hast sie gesperrt, du Hund! Der Rest von %s bleibt offen.</string>
+    <string name="block_title_time">Genug %s für heute.</string>
+    <string name="block_ok">Alles klar</string>
+    <string name="notice_none">%s sind gesperrt.</string>
+    <string name="notice_time">%s sind für heute um.</string>
+
+    <plurals name="minutes_a_day">
+        <item quantity="one">%d Minute am Tag</item>
+        <item quantity="other">%d Minuten am Tag</item>
+    </plurals>
+    <plurals name="minutes_left">
+        <item quantity="one">Minute %s übrig</item>
+        <item quantity="other">Minuten %s übrig</item>
+    </plurals>
+    <plurals name="block_text_time" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Deine Minute ist um. Morgen hast du wieder eine.</item>
+        <item quantity="other">Deine %d Minuten sind um. Morgen hast du wieder welche.</item>
+    </plurals>
+</resources>

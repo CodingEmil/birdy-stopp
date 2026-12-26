@@ -152,7 +152,7 @@ public class StoppTest {
         a.findViewById(R.id.action).performClick();
         assertNull("nothing opens before the user agrees", shadowOf(a).getNextStartedActivity());
         AlertDialog d = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
-        assertEquals("Birdy Stopp nutzt eine Bedienungshilfe", shadowOf(d).getTitle().toString());
+        assertEquals("Birdy Stopp uses an accessibility service", shadowOf(d).getTitle().toString());
         d.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
         shadowOf(Looper.getMainLooper()).idle();
         assertEquals(Settings.ACTION_ACCESSIBILITY_SETTINGS, shadowOf(a).getNextStartedActivity().getAction());
@@ -163,8 +163,8 @@ public class StoppTest {
         services("com.other/.Service:" + SERVICE);
         MainActivity a = open();
         assertEquals(View.GONE, visibility(a, R.id.setup));
-        assertEquals("Zu", text(a, R.id.figure));
-        assertEquals("Reels und Shorts", text(a, R.id.unit));
+        assertEquals("No", text(a, R.id.figure));
+        assertEquals("Reels or Shorts", text(a, R.id.unit));
         assertEquals(View.GONE, visibility(a, R.id.birdy_too));
     }
 
@@ -176,17 +176,28 @@ public class StoppTest {
         Feeds.addUsed(app, Feeds.Feed.REELS, 4 * Feeds.MINUTE);
         MainActivity a = open();
         assertEquals("11", text(a, R.id.figure));
-        assertEquals("Minuten Reels übrig", text(a, R.id.unit));
-        assertEquals("noch 11", left(a, Feeds.Feed.REELS));
-        assertEquals("noch 30", left(a, Feeds.Feed.SHORTS));
+        assertEquals("minutes of Reels left", text(a, R.id.unit));
+        assertEquals("11 left", left(a, Feeds.Feed.REELS));
+        assertEquals("30 left", left(a, Feeds.Feed.SHORTS));
         Feeds.addUsed(app, Feeds.Feed.REELS, 10 * Feeds.MINUTE + 1);
         a = open();
         assertEquals("a started minute still counts", "1", text(a, R.id.figure));
-        assertEquals("Minute Reels übrig", text(a, R.id.unit));
+        assertEquals("minute of Reels left", text(a, R.id.unit));
         Feeds.addUsed(app, Feeds.Feed.REELS, Feeds.MINUTE);
         a = open();
         assertEquals("0", text(a, R.id.figure));
-        assertEquals("heute um", left(a, Feeds.Feed.REELS));
+        assertEquals("used up", left(a, Feeds.Feed.REELS));
+    }
+
+    @Test
+    @Config(qualifiers = "de")
+    public void aGermanPhoneGetsGerman() {
+        services(SERVICE);
+        MainActivity a = open();
+        assertEquals("Zu", text(a, R.id.figure));
+        tile(a, Feeds.Feed.REELS).findViewById(R.id.choice_15).performClick();
+        assertEquals("Minuten Reels übrig", text(a, R.id.unit));
+        assertEquals("noch 15", left(a, Feeds.Feed.REELS));
     }
 
     @Test
@@ -196,11 +207,11 @@ public class StoppTest {
         tile(a, Feeds.Feed.SHORTS).findViewById(R.id.choice_30).performClick();
         assertEquals(30, Feeds.allowedMinutes(a, Feeds.Feed.SHORTS));
         assertEquals("30", text(a, R.id.figure));
-        assertEquals("Minuten Shorts übrig", text(a, R.id.unit));
+        assertEquals("minutes of Shorts left", text(a, R.id.unit));
         assertEquals("Reels keep theirs", 0, Feeds.allowedMinutes(a, Feeds.Feed.REELS));
         tile(a, Feeds.Feed.SHORTS).findViewById(R.id.choice_0).performClick();
-        assertEquals("Zu", text(a, R.id.figure));
-        assertEquals("Shorts bleiben zu", text(a, R.id.unit));
+        assertEquals("No", text(a, R.id.figure));
+        assertEquals("Shorts at all", text(a, R.id.unit));
     }
 
     @Test
@@ -222,8 +233,8 @@ public class StoppTest {
         ((AlertDialog) ShadowAlertDialog.getLatestAlertDialog()).getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
         shadowOf(Looper.getMainLooper()).idle();
         assertFalse(Feeds.blocked(a, Feeds.Feed.REELS));
-        assertEquals("Frei", text(a, R.id.figure));
-        assertEquals("ohne Sperre", left(a, Feeds.Feed.REELS));
+        assertEquals("Free", text(a, R.id.figure));
+        assertEquals("not blocked", left(a, Feeds.Feed.REELS));
         tile(a, Feeds.Feed.REELS).findViewById(R.id.choice_15).performClick();
         assertTrue("a time blocks again", Feeds.blocked(a, Feeds.Feed.REELS));
     }
@@ -247,11 +258,11 @@ public class StoppTest {
     public void theBlockScreenSaysWhyAndLeadsHome() {
         Intent reels = new Intent().putExtra(BlockActivity.FEED, "REELS");
         BlockActivity b = Robolectric.buildActivity(BlockActivity.class, reels).setup().get();
-        assertEquals("Reels bleiben zu.", ((TextView) b.findViewById(R.id.block_title)).getText().toString());
+        assertEquals("Reels stay shut.", ((TextView) b.findViewById(R.id.block_title)).getText().toString());
         Feeds.setAllowedMinutes(app, Feeds.Feed.REELS, 15);
         b = Robolectric.buildActivity(BlockActivity.class, reels).setup().get();
-        assertEquals("Genug Reels für heute.", ((TextView) b.findViewById(R.id.block_title)).getText().toString());
-        assertEquals("Deine 15 Minuten sind um. Morgen hast du wieder welche.",
+        assertEquals("Enough Reels for today.", ((TextView) b.findViewById(R.id.block_title)).getText().toString());
+        assertEquals("Your 15 minutes are up. You get more tomorrow.",
                 ((TextView) b.findViewById(R.id.block_text)).getText().toString());
         b.findViewById(R.id.block_ok).performClick();
         assertTrue(shadowOf(b).getNextStartedActivity().hasCategory(Intent.CATEGORY_HOME));

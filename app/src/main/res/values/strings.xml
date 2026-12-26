@@ -1,4 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="feed_service_description">Verlässt YouTube Shorts und Instagram Reels automatisch, sofort oder wenn deine Zeit für heute um ist. Birdy Stopp schaut dafür nur in YouTube und Instagram, und dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im Bild-im-Bild-Fenster (das es dann schließt). Texte, Nachrichten und Eingaben liest es nicht.</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">Birdy Stopp</string>
+    <string name="feed_service_description">Leaves YouTube Shorts and Instagram Reels automatically, right away or once your time for today is up. Birdy Stopp looks only into YouTube and Instagram for this, and there only at whether the Shorts or Reels player is open, also in a picture-in-picture window (which it then closes). It does not read texts, messages or input.</string>
+    <string name="more">More</string>
+    <string name="menu_service">Accessibility service</string>
+    <string name="privacy">Privacy</string>
+    <string name="version">Version %s</string>
+
+    <string name="setup_title">Switch it on once, then enjoy the quiet.</string>
+    <string name="setup_text">Find “Birdy Stopp” in the accessibility settings and turn it on. YouTube and Instagram keep working.</string>
+    <string name="setup_action">Turn on accessibility service</string>
+    <string name="setup_restricted">The switch is greyed out</string>
+    <string name="restricted_title">How to unlock it</string>
+    <string name="restricted_text">Android locks the switch for apps that do not come from the Play Store.\n\nOpen the app info, tap ⋮ at the top right and choose “Allow restricted settings”. Then you can turn it on.</string>
+    <string name="restricted_open">Open app info</string>
+    <string name="close">Close</string>
+
+    <string name="disclosure_title">Birdy Stopp uses an accessibility service</string>
+    <string name="disclosure_text">Birdy Stopp uses Android’s accessibility service (AccessibilityService) to recognise Shorts and Reels and leave them. It is active only in YouTube and Instagram, and checks there only whether the Shorts or Reels player is open, also in the small picture-in-picture window. If it is blocked, Birdy Stopp presses Back for you, and Home if needed, and shows its block screen. It drags a picture-in-picture window onto “Close”.\n\nBirdy Stopp does not read texts, comments, messages or input, and looks into no other app. It stores only how long Shorts and Reels played today, and only on this device. Nothing is transmitted.\n\nYou can turn it off again in the accessibility settings at any time.</string>
+    <string name="decline">Decline</string>
+    <string name="agree">Agree</string>
+
+    <!-- The big figure and the line below it read as one sentence: "11 / minutes of Reels left", "No / Reels or Shorts". -->
+    <string name="figure_none">No</string>
+    <string name="none_both">Reels or Shorts</string>
+    <string name="none_one">%s at all</string>
+    <string name="figure_free">Free</string>
+    <string name="free_both">Reels and Shorts</string>
+    <string name="free_one">%s are not blocked</string>
+    <string name="birdy_too">The Birdy launcher already blocks them here. One of the two accessibility services is enough.</string>
+
+    <string name="feed_name">%s, minutes a day</string>
+    <string name="feed_left" tools:ignore="PluralsCandidate">%d left</string>
+    <string name="feed_used_up">used up</string>
+    <string name="feed_free">not blocked</string>
+    <string name="choice_none">0</string>
+    <string name="choice_none_description">Always blocked</string>
+    <string name="choice_other">Another time</string>
+    <string name="choice_free_description">Not blocked, change</string>
+    <string name="choice_own_description">%s, change</string>
+    <string name="own_title">How many minutes of %s a day?</string>
+    <string name="own_hint">Minutes</string>
+    <string name="own_free">Don’t block</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+
+    <string name="block_title_none">%s stay shut.</string>
+    <string name="block_text_none">You blocked them, you dog! The rest of %s stays open.</string>
+    <string name="block_title_time">Enough %s for today.</string>
+    <string name="block_ok">Got it</string>
+    <string name="notice_none">%s are blocked.</string>
+    <string name="notice_time">%s are done for today.</string>
+
+    <plurals name="minutes_a_day">
+        <item quantity="one">%d minute a day</item>
+        <item quantity="other">%d minutes a day</item>
+    </plurals>
+    <plurals name="minutes_left">
+        <item quantity="one">minute of %s left</item>
+        <item quantity="other">minutes of %s left</item>
+    </plurals>
+    <plurals name="block_text_time" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Your minute is up. You get another one tomorrow.</item>
+        <item quantity="other">Your %d minutes are up. You get more tomorrow.</item>
+    </plurals>
 </resources>

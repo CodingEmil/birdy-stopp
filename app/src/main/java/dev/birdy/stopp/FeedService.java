@@ -115,7 +115,7 @@ public class FeedService extends AccessibilityService {
             // The user is in another app here, so a short notice instead of the block screen.
             if (SystemClock.elapsedRealtime() - lastNotice > 4_000) {
                 lastNotice = SystemClock.elapsedRealtime();
-                showNotice(feed.label + (Feeds.allowedMinutes(this, feed) == 0 ? " sind gesperrt." : " sind für heute um."));
+                showNotice(getString(Feeds.allowedMinutes(this, feed) == 0 ? R.string.notice_none : R.string.notice_time, feed.label));
             }
             acted();
             return true;

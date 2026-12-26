@@ -1,3 +1,37 @@
+# Privacy policy for Birdy Stopp
+
+As of 26 December 2026 · [Deutsch](#datenschutzerklärung-für-birdy-stopp)
+
+Birdy Stopp is an Android app (package `birdy.stopp`) that blocks YouTube Shorts and Instagram Reels.
+
+**In short:** Birdy Stopp sends nothing and has no internet access. Everything the app stores stays on your device.
+
+## What Birdy Stopp stores on your device
+
+- Your settings: whether Shorts and Reels are blocked, and how many minutes a day are allowed.
+- How long the Shorts player and the Reels player were open on the last day of use, one number each. This happens only if you allow a time per day. Birdy Stopp does not learn which videos played.
+
+This data is kept in the app's private storage. As with any app, Android's device backup (if you turned it on) may save it in your Google account. When you uninstall Birdy Stopp, it is deleted from the device.
+
+## Accessibility service
+
+Birdy Stopp asks for no Android permissions. It does need the accessibility service “Birdy Stopp”, which you turn on yourself. Before that, the app explains it in a notice of its own and asks for your consent.
+
+The service is active only in YouTube and Instagram. There it checks, by the technical identifiers of screen elements (view ids), whether the Shorts or Reels player fills the screen. If it is blocked, the service performs “Back”, and “Home” if that was not enough, and Birdy Stopp shows its block screen. If the player runs in a picture-in-picture window, the service drags that window onto Android's “Close” target.
+
+Birdy Stopp does not read texts, comments, messages or input, looks into no other app and transmits nothing. The app also asks Android which accessibility services are turned on, to show you whether its own is running and whether the Birdy launcher already blocks the same feeds.
+
+## Sharing with third parties
+
+None. No ads, no analytics or tracking libraries, no accounts.
+
+## Contact
+
+Developer: CodingEmil
+Email: e43399274@gmail.com
+
+---
+
 # Datenschutzerklärung für Birdy Stopp
 
 Stand: 26. Dezember 2026
@@ -29,15 +63,3 @@ Keine. Keine Werbung, keine Analyse- oder Tracking-Bibliotheken, keine Konten.
 
 Entwickler: CodingEmil
 E-Mail: e43399274@gmail.com
-
----
-
-# Privacy policy for Birdy Stopp (English)
-
-Birdy Stopp is an Android app (package `birdy.stopp`) that blocks YouTube Shorts and Instagram Reels. **It sends nothing and has no internet access.** It stores only your settings and, if you allow a daily time, how long the Shorts and Reels players were open on the last day of use (one number each, not which videos). This stays in the app's private storage on your device (Android's own device backup may include it, if you turned it on) and is deleted when you uninstall the app.
-
-The app requests no permissions. It uses an **accessibility service** that you enable yourself, after an in-app disclosure that asks for your consent. The service is active only in YouTube and Instagram and checks by view id whether the Shorts or Reels player fills the screen. If it is blocked, the service performs Back (and Home if that was not enough) and shows its own block screen, or drags a picture-in-picture window onto Android's close target. It reads no text, comments, messages or input, looks into no other app and transmits nothing. The app also reads the list of enabled accessibility services, to show whether its own is on and whether the Birdy launcher blocks the same feeds.
-
-No ads, no analytics, no accounts, no third parties.
-
-Contact: e43399274@gmail.com

@@ -1,5 +1,42 @@
 # Store-Eintrag
 
+## English (default language, en-US)
+
+**App name** (max. 30 characters)
+
+```
+Birdy Stopp: No Short Videos
+```
+
+**Short description** (max. 80 characters)
+
+```
+Blocks YouTube Shorts and Instagram Reels. The apps themselves keep working.
+```
+
+**Full description**
+
+```
+YouTube and Instagram yes, endless short videos no. Birdy Stopp leaves YouTube Shorts and Instagram Reels as soon as you open them, or only once your time for today is up. Videos, messages, stories and subscriptions stay as they are.
+
+HOW IT WORKS
+• Turn on the accessibility service once, done
+• Block Shorts and Reels separately
+• If you like, a time per day, e.g. 15 minutes
+• The minutes left stand big in the app and run along as a thin bar
+• Closes blocked short videos in the picture-in-picture window too
+
+PRIVATE
+No permissions, no internet access, no ads, no tracking, no account. Everything stays on your device.
+
+ACCESSIBILITY SERVICE
+Birdy Stopp uses Android's accessibility service (AccessibilityService) to recognise the Shorts or Reels player and leave it. It is active only in YouTube and Instagram, checks there only whether the player is open, then presses Back, and Home if needed, and shows a block screen, or closes the picture-in-picture window. It does not read texts, messages or input. You can turn it off again at any time.
+
+Birdy Stopp is not affiliated with or endorsed by YouTube, Google, Instagram or Meta.
+```
+
+## Deutsch (Übersetzung, de-DE)
+
 **App-Name** (max. 30 Zeichen)
 
 ```

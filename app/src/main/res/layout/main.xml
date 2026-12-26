@@ -27,7 +27,7 @@
                 style="@style/Stopp.Head"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:text="Birdy Stopp"
+                android:text="@string/app_name"
                 android:textSize="23sp" />
 
             <Button
@@ -41,7 +41,7 @@
                 android:minHeight="48dp"
                 android:paddingHorizontal="16dp"
                 android:stateListAnimator="@null"
-                android:text="Mehr"
+                android:text="@string/more"
                 android:textAllCaps="false"
                 android:textColor="@color/ink"
                 android:textSize="15sp" />
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- In dp and shrinking to fit: "Zu" and "120" take the same room as "11". -->
+            <!-- In dp and shrinking to fit: "No" and "120" take the same room as "11". -->
             <TextView
                 android:id="@+id/figure"
                 style="@style/Stopp.Head"
@@ -83,7 +83,7 @@
                 android:id="@+id/birdy_too"
                 style="@style/Stopp.Text"
                 android:layout_marginTop="12dp"
-                android:text="Der Birdy-Launcher sperrt hier auch schon. Eine von beiden Bedienungshilfen reicht."
+                android:text="@string/birdy_too"
                 android:textSize="16sp" />
         </LinearLayout>
 
@@ -98,26 +98,26 @@
                 style="@style/Stopp.Head"
                 android:layout_marginTop="28dp"
                 android:lineSpacingMultiplier="0.96"
-                android:text="Einmal einschalten, dann ist Ruhe."
+                android:text="@string/setup_title"
                 android:textSize="50sp" />
 
             <TextView
                 style="@style/Stopp.Text"
                 android:layout_marginTop="16dp"
-                android:text="Wähle in den Bedienungshilfen „Birdy Stopp“ und schalte es ein. YouTube und Instagram bleiben nutzbar." />
+                android:text="@string/setup_text" />
 
             <Button
                 android:id="@+id/action"
                 style="@style/Stopp.Button"
                 android:layout_marginTop="24dp"
-                android:text="Bedienungshilfe einschalten" />
+                android:text="@string/setup_action" />
 
             <!-- Only for installs from outside the Play Store. -->
             <Button
                 android:id="@+id/restricted"
                 style="@style/Stopp.Button.Quiet"
                 android:layout_marginTop="12dp"
-                android:text="Der Schalter ist ausgegraut" />
+                android:text="@string/setup_restricted" />
         </LinearLayout>
 
         <Space

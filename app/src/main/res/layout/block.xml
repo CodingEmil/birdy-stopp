@@ -36,6 +36,6 @@
         <Button
             android:id="@+id/block_ok"
             style="@style/Stopp.Button"
-            android:text="Alles klar" />
+            android:text="@string/block_ok" />
     </LinearLayout>
 </ScrollView>

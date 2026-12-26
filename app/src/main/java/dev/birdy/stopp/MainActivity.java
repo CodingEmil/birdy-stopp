@@ -20,6 +20,8 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
+import java.util.Locale;
+
 // The whole app on one screen: today's time left as one big figure, below it a tile per feed to choose its minutes.
 // Until the accessibility service is on, the figure's place says how to switch it on.
 public class MainActivity extends Activity {
@@ -52,16 +54,24 @@ public class MainActivity extends Activity {
 
     private void bind(Feeds.Feed feed) {
         View tile = tile(feed);
-        ((TextView) tile.findViewById(R.id.feed_name)).setText(feed.label + ", Minuten am Tag");
+        ((TextView) tile.findViewById(R.id.feed_name)).setText(getString(R.string.feed_name, feed.label));
         for (int i = 0; i < CHOICES.length; i++) {
             int minutes = MINUTES[i];
-            tile.findViewById(CHOICES[i]).setOnClickListener(v -> choose(feed, true, minutes));
+            RadioButton choice = tile.findViewById(CHOICES[i]);
+            choice.setOnClickListener(v -> choose(feed, true, minutes));
+            if (minutes == 0) continue; // has its word in the layout
+            choice.setText(number(minutes));
+            choice.setContentDescription(perDay(minutes));
         }
         tile.findViewById(R.id.choice_own).setOnClickListener(v -> {
             render(); // until something is picked in the dialog, the old choice stays
             askOwn(feed);
         });
     }
+
+    private static String number(int n) { return String.format(Locale.getDefault(), "%d", n); }
+
+    private String perDay(int minutes) { return getResources().getQuantityString(R.plurals.minutes_a_day, minutes, minutes); }
 
     private void choose(Feeds.Feed feed, boolean blocked, int minutes) {
         Feeds.setBlocked(this, feed, blocked);
@@ -104,18 +114,19 @@ public class MainActivity extends Activity {
         String figure, unit;
         if (feed == null) { // no feed has a time: closed, or not blocked at all
             boolean reels = Feeds.blocked(this, Feeds.Feed.REELS), shorts = Feeds.blocked(this, Feeds.Feed.SHORTS);
-            figure = reels || shorts ? "Zu" : "Frei";
-            unit = reels == shorts ? "Reels und Shorts" : reels ? "Reels bleiben zu" : "Shorts bleiben zu";
+            figure = getString(reels || shorts ? R.string.figure_none : R.string.figure_free);
+            unit = reels && shorts ? getString(R.string.none_both) : !reels && !shorts ? getString(R.string.free_both)
+                    : getString(R.string.none_one, (reels ? Feeds.Feed.REELS : Feeds.Feed.SHORTS).label);
         } else if (!Feeds.blocked(this, feed)) {
-            figure = "Frei";
-            unit = feed.label + " ohne Sperre";
+            figure = getString(R.string.figure_free);
+            unit = getString(R.string.free_one, feed.label);
         } else if (!timed(feed)) {
-            figure = "Zu";
-            unit = feed.label + " bleiben zu";
+            figure = getString(R.string.figure_none);
+            unit = getString(R.string.none_one, feed.label);
         } else {
             int left = Feeds.minutesLeft(this, feed);
-            figure = String.valueOf(left);
-            unit = (left == 1 ? "Minute " : "Minuten ") + feed.label + " übrig";
+            figure = number(left);
+            unit = getResources().getQuantityString(R.plurals.minutes_left, left, feed.label);
         }
         TextView view = findViewById(R.id.figure);
         view.setText(figure);
@@ -132,12 +143,14 @@ public class MainActivity extends Activity {
 
         RadioButton own = tile.findViewById(R.id.choice_own);
         boolean isOwn = checked == R.id.choice_own;
-        own.setText(!isOwn ? "…" : blocked ? String.valueOf(minutes) : "Frei");
-        own.setContentDescription(!isOwn ? "Andere Zeit" : blocked ? Feeds.minutes(minutes) + " am Tag, ändern" : "Nicht gesperrt, ändern");
+        own.setText(!isOwn ? "…" : blocked ? number(minutes) : getString(R.string.figure_free));
+        own.setContentDescription(!isOwn ? getString(R.string.choice_other)
+                : blocked ? getString(R.string.choice_own_description, perDay(minutes)) : getString(R.string.choice_free_description));
 
         int left = Feeds.minutesLeft(this, feed);
         ((TextView) tile.findViewById(R.id.feed_left)).setText(
-                !blocked ? "ohne Sperre" : minutes == 0 ? "" : left == 0 ? "heute um" : "noch " + left);
+                !blocked ? getString(R.string.feed_free) : minutes == 0 ? ""
+                : left == 0 ? getString(R.string.feed_used_up) : getString(R.string.feed_left, left));
     }
 
     // The last chip: any number of minutes, or no block for this feed.
@@ -146,7 +159,7 @@ public class MainActivity extends Activity {
         int current = Feeds.allowedMinutes(this, feed);
         EditText input = new EditText(this);
         input.setId(R.id.own_minutes);
-        input.setHint("Minuten");
+        input.setHint(R.string.own_hint);
         if (current > 0) {
             input.setText(String.valueOf(current));
             input.setSelection(input.length());
@@ -161,11 +174,11 @@ public class MainActivity extends Activity {
         box.setPaddingRelative(pad, Math.round(8 * dp), pad, 0);
         box.addView(input);
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("Wie viele Minuten " + feed.label + " am Tag?")
+                .setTitle(getString(R.string.own_title, feed.label))
                 .setView(box)
-                .setNegativeButton("Abbrechen", null)
-                .setNeutralButton("Nicht sperren", (d, which) -> choose(feed, false, 0))
-                .setPositiveButton("Speichern", (d, which) -> {
+                .setNegativeButton(R.string.cancel, null)
+                .setNeutralButton(R.string.own_free, (d, which) -> choose(feed, false, 0))
+                .setPositiveButton(R.string.save, (d, which) -> {
                     int minutes;
                     try {
                         minutes = Integer.parseInt(input.getText().toString().trim());
@@ -182,16 +195,16 @@ public class MainActivity extends Activity {
     private void showMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor, Gravity.END);
         Menu menu = popup.getMenu();
-        menu.add("Bedienungshilfe").setOnMenuItemClickListener(i -> {
+        menu.add(R.string.menu_service).setOnMenuItemClickListener(i -> {
             if (Feeds.serviceOn(this)) open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
             else disclose();
             return true;
         });
-        menu.add("Datenschutz").setOnMenuItemClickListener(i -> {
+        menu.add(R.string.privacy).setOnMenuItemClickListener(i -> {
             openPrivacy();
             return true;
         });
-        menu.add("Version " + versionName()).setEnabled(false);
+        menu.add(getString(R.string.version, versionName())).setEnabled(false);
         popup.show();
     }
 
@@ -203,12 +216,10 @@ public class MainActivity extends Activity {
 
     private void explainRestricted() {
         Dialogs.show(new AlertDialog.Builder(this)
-                .setTitle("So wird er frei")
-                .setMessage("Android sperrt den Schalter bei Apps, die nicht aus dem Play Store kommen.\n\n"
-                        + "Öffne die App-Info, tippe oben rechts auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“. "
-                        + "Danach lässt er sich einschalten.")
-                .setNegativeButton("Schließen", null)
-                .setPositiveButton("App-Info öffnen", (d, w) -> open(new Intent(
+                .setTitle(R.string.restricted_title)
+                .setMessage(R.string.restricted_text)
+                .setNegativeButton(R.string.close, null)
+                .setPositiveButton(R.string.restricted_open, (d, w) -> open(new Intent(
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)))));
     }
 
@@ -216,19 +227,11 @@ public class MainActivity extends Activity {
     // it never does, and a choice. Google Play requires this "prominent disclosure" before the grant.
     private void disclose() {
         Dialogs.show(new AlertDialog.Builder(this)
-                .setTitle("Birdy Stopp nutzt eine Bedienungshilfe")
-                .setMessage("Birdy Stopp nutzt die Android-Bedienungshilfe (AccessibilityService), um Shorts und Reels zu "
-                        + "erkennen und zu verlassen. Sie ist nur in YouTube und Instagram aktiv und prüft dort nur, ob der "
-                        + "Shorts- bzw. Reels-Player offen ist, auch im kleinen Bild-im-Bild-Fenster. Ist er gesperrt, "
-                        + "drückt Birdy Stopp für dich „Zurück“, bei Bedarf auch „Home“, und zeigt seine Sperrseite. Ein "
-                        + "Bild-im-Bild-Fenster zieht es auf „Schließen“.\n\n"
-                        + "Birdy Stopp liest keine Texte, Kommentare, Nachrichten oder Eingaben und schaut in keine anderen "
-                        + "Apps. Gespeichert wird nur, wie lange Shorts und Reels heute liefen, und nur auf diesem Gerät. "
-                        + "Übertragen wird nichts.\n\n"
-                        + "Du kannst sie jederzeit in den Bedienungshilfen wieder ausschalten.")
-                .setNegativeButton("Ablehnen", null)
-                .setNeutralButton("Datenschutz", (d, w) -> openPrivacy())
-                .setPositiveButton("Zustimmen", (d, w) -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))));
+                .setTitle(R.string.disclosure_title)
+                .setMessage(R.string.disclosure_text)
+                .setNegativeButton(R.string.decline, null)
+                .setNeutralButton(R.string.privacy, (d, w) -> openPrivacy())
+                .setPositiveButton(R.string.agree, (d, w) -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))));
     }
 
     private void openPrivacy() {

@@ -96,8 +96,6 @@ final class Feeds {
         return (int) Math.max(0, (left + MINUTE - 1) / MINUTE);
     }
 
-    static String minutes(int n) { return n == 1 ? "1 Minute" : n + " Minuten"; }
-
     // The player fills most of the screen; a small preview of the feed (e.g. the Shorts shelf on YouTube's home)
     // does not count.
     static boolean showing(Screen screen, Feed feed) {

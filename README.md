@@ -1,61 +1,63 @@
 # Birdy Stopp
 
-Sperrt YouTube Shorts und Instagram Reels. YouTube und Instagram selbst bleiben nutzbar.
-
-- **Sofort oder nach deiner Zeit:** Shorts und Reels bekommen je eine eigene Zeit am Tag, oder gar keine.
-- **Restzeit im Blick:** Groß in der App und als dünne Leiste, während Shorts oder Reels laufen.
-- **Auch klein:** Schließt gesperrte Kurzvideos im Bild-im-Bild-Fenster.
-- **Privat:** Keine einzige Berechtigung, kein Internetzugriff, kein Konto, kein Tracking. Rund 100 KB.
-
-Die Sperre stammt aus [Birdy](https://github.com/CodingEmil/birdy-minimal), dem minimalen Launcher. Dort ist sie eingebaut, wer Birdy nutzt, braucht diese App nicht.
+Blocks YouTube Shorts and Instagram Reels. YouTube and Instagram themselves keep working.
 
 <p align="center">
-  <img src="docs/images/app.png" width="90%" alt="Drei Bildschirme: Einrichtung, 15 Minuten Reels übrig und die Sperrseite „Genug Reels für heute.“">
+  <img src="docs/images/app.png" width="90%" alt="Three screens: the setup, 15 minutes of Reels left, and the block screen “Enough Reels for today.”">
 </p>
 
-## Einrichten
+- **Right away or after your time:** Shorts and Reels each get their own minutes a day, or none at all.
+- **Time left at a glance:** big in the app, and as a thin bar while Shorts or Reels play.
+- **Picture-in-picture too:** closes blocked short videos in the small window.
+- **Private:** not a single permission, no internet access, no account, no tracking. About 100 KB.
 
-APK aus den [Releases](../../releases) laden und installieren, dann:
+The app speaks English and German.
 
-1. Birdy Stopp öffnen und auf **Bedienungshilfe einschalten** tippen.
-2. In den Einstellungen **Birdy Stopp** wählen und einschalten. Fertig.
+The block comes from [Birdy](https://github.com/CodingEmil/birdy-minimal), a minimal launcher that has it built in. If you use Birdy, you do not need this app.
 
-Ab Android 8.
+## Setup
 
-## Häufige Fragen
+Download the APK from the [releases](../../releases) and install it, then:
 
-**„App wurde zum Schutz dieses Geräts blockiert.“** Google Play Protect lässt Apps mit Bedienungshilfe nicht über Browser oder Dateimanager installieren. Per PC geht es: `adb install birdy-stopp.apk`. Eine Version für den Play Store ist in Arbeit.
+1. Open Birdy Stopp and tap **Turn on accessibility service**.
+2. Pick **Birdy Stopp** in the settings and turn it on. Done.
 
-**Der Schalter ist ausgegraut.** Android sperrt das bei Apps, die nicht aus dem Play Store kommen. App-Info von Birdy Stopp öffnen, oben rechts auf ⋮ tippen, **Eingeschränkte Einstellungen zulassen** wählen und es noch einmal versuchen.
+Android 8 and newer.
 
-**Shorts oder Reels werden nicht mehr erkannt.** YouTube und Instagram ändern ab und zu ihren Aufbau. Bitte [ein Issue schreiben](../../issues), am besten mit der Version der betroffenen App.
+## Questions
 
-**Es geht nicht mit dem erweiterten Schutzmodus.** Android 17 schaltet in diesem Modus die Bedienungshilfen aller Apps ab, die keine Hilfsmittel für Menschen mit Behinderung sind.
+**“App blocked to protect your device.”** Google Play Protect does not let apps with an accessibility service be installed from a browser or file manager. It works from a computer: `adb install birdy-stopp.apk`. A Play Store version is on its way.
 
-**Reels aus Nachrichten gehen auch nicht auf.** Instagram zeigt sie im selben Player, deshalb gilt die Sperre auch dort.
+**The switch is greyed out.** Android does that to apps from outside the Play Store. Open the app info of Birdy Stopp, tap ⋮ at the top right, choose **Allow restricted settings** and try again.
 
-## Für Entwickler
+**Shorts or Reels are no longer recognised.** YouTube and Instagram change their insides now and then. Please [open an issue](../../issues), ideally with the version of the app in question.
 
-Reines Java auf dem Android-Framework, keine Abhängigkeit in der APK.
+**It does not work with Advanced Protection.** In that mode Android 17 turns off the accessibility services of every app that is not a tool for people with disabilities.
+
+**Reels from messages do not open either.** Instagram shows them in the same player, so the block applies there too.
+
+## For developers
+
+Plain Java on the Android framework, no dependency in the APK.
 
 ```bash
-./gradlew installRelease        # baut und installiert, lokal mit dem Debug-Schlüssel
-./gradlew testReleaseUnitTest   # Tests mit Robolectric (braucht JDK 21)
-./gradlew lintRelease           # Android Lint, Warnungen sind Fehler
+./gradlew installRelease        # builds and installs, locally with the debug key
+./gradlew testReleaseUnitTest   # tests with Robolectric (needs JDK 21)
+./gradlew lintRelease           # Android Lint, warnings are errors
 ```
 
-| Datei in `app/src/main/java/dev/birdy/stopp/` | Aufgabe |
+| File in `app/src/main/java/dev/birdy/stopp/` | Job |
 |:--|:--|
-| `Feeds` | View-IDs der Player, Einstellungen, Zeit von heute |
-| `FeedService` | Bedienungshilfe: erkennt den Player und verlässt ihn |
-| `TimeBar` | Leiste mit der Restzeit |
-| `BlockActivity` | Sperrseite über YouTube oder Instagram |
-| `MainActivity` | Die App selbst: Restzeit, Minuten, Einrichtung |
+| `Feeds` | View ids of the players, settings, today's time |
+| `FeedService` | Accessibility service: recognises the player and leaves it |
+| `TimeBar` | The bar with the time left |
+| `BlockActivity` | Block screen over YouTube or Instagram |
+| `MainActivity` | The app itself: time left, minutes, setup |
 
-Ändern YouTube oder Instagram ihre View-IDs, gehört die Korrektur in `Feeds.java` hier **und** in Birdy.
+Texts are in `res/values/strings.xml` (English) and `res/values-de/strings.xml` (German). When YouTube or Instagram change their view ids, the fix belongs in `Feeds.java` here **and** in Birdy.
 
-Veröffentlichen: [docs/play/README.md](docs/play/README.md). [Datenschutz](PRIVACY.md).
+Publishing (in German): [docs/play/README.md](docs/play/README.md). [Privacy policy](PRIVACY.md).
 
 ---
 
-<sub>Schriften: [Gabarito](https://github.com/naipefoundry/gabarito) und [Manrope](https://github.com/googlefonts/manrope), angepasst, [SIL Open Font License](LICENSE-Fonts.txt)</sub>
+<sub>Fonts: [Gabarito](https://github.com/naipefoundry/gabarito) and [Manrope](https://github.com/googlefonts/manrope), adapted, [SIL Open Font License](LICENSE-Fonts.txt)</sub>

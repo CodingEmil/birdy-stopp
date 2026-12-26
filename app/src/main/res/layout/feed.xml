@@ -38,10 +38,10 @@
         android:layout_marginTop="12dp"
         android:orientation="horizontal">
 
-        <RadioButton android:id="@+id/choice_0" style="@style/Stopp.Chip" android:text="Zu" />
-        <RadioButton android:id="@+id/choice_15" style="@style/Stopp.Chip" android:contentDescription="15 Minuten am Tag" android:text="15" />
-        <RadioButton android:id="@+id/choice_30" style="@style/Stopp.Chip" android:contentDescription="30 Minuten am Tag" android:text="30" />
-        <RadioButton android:id="@+id/choice_60" style="@style/Stopp.Chip" android:contentDescription="60 Minuten am Tag" android:text="60" />
+        <RadioButton android:id="@+id/choice_0" style="@style/Stopp.Chip" android:contentDescription="@string/choice_none_description" android:text="@string/choice_none" />
+        <RadioButton android:id="@+id/choice_15" style="@style/Stopp.Chip"  />
+        <RadioButton android:id="@+id/choice_30" style="@style/Stopp.Chip"  />
+        <RadioButton android:id="@+id/choice_60" style="@style/Stopp.Chip"  />
         <RadioButton android:id="@+id/choice_own" style="@style/Stopp.Chip" />
     </RadioGroup>
 </LinearLayout>

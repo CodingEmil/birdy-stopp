@@ -13,7 +13,7 @@ Stand der Google-Regeln: Dezember 2026. Paketname `birdy.stopp`, nach dem ersten
 
 ## 2. Play Console
 
-**App erstellen:** Name und Texte aus [listing.md](listing.md), Deutsch, App, kostenlos. Kategorie: Produktivität.
+**App erstellen:** Name und Texte aus [listing.md](listing.md), Standardsprache **Englisch (USA)**, App, kostenlos. Deutsch danach als Übersetzung hinzufügen (Store-Eintrag → Übersetzungen verwalten). Kategorie: Produktivität.
 
 Danach das Dienstkonto von Birdy unter „Nutzer und Berechtigungen“ auch für diese App freigeben. Ab dann lädt die CI jeden Tag `v*` hoch, ohne weitere Angabe in den internen Test und als Entwurf. Repo-Variablen: `PLAY_TRACK` (z. B. `alpha`, `production`) und `PLAY_STATUS` (`completed`, sobald die App in der Console kein Entwurf mehr ist).
 
@@ -35,13 +35,13 @@ Birdy Stopp is a digital wellbeing app with one purpose: it lets users block the
 
 The service is restricted to com.google.android.youtube and com.instagram.android (android:packageNames). It retrieves window content only to look up the view ids of the full-screen Shorts/Reels player; it does not read text, comments, messages or input. Its behaviour is a fixed rule set by the user: when the blocked player fills the screen, it performs GLOBAL_ACTION_BACK and shows the app's own full-screen notice that the feed is blocked; if the player is still in front after that, it performs GLOBAL_ACTION_HOME. Back does not reach picture-in-picture windows, so when a YouTube/Instagram PiP window shows the blocked player, it dispatches one drag gesture that moves that window onto the system's dismiss target and shows a short notice. No other actions are performed.
 
-The app has no internet permission and transmits nothing. It stores only the settings and today's minutes per feed, on the device. Before the user is sent to the accessibility settings, a prominent in-app disclosure explains this, with "Zustimmen" (agree) and "Ablehnen" (decline). The service can be turned off at any time.
+The app has no internet permission and transmits nothing. It stores only the settings and today's minutes per feed, on the device. Before the user is sent to the accessibility settings, a prominent in-app disclosure explains this, with "Agree" and "Decline". The service can be turned off at any time.
 ```
 
 **Video** (YouTube, nicht gelistet, etwa 45 Sekunden):
-1. Birdy Stopp öffnen → „Bedienungshilfe einschalten“ → **den Hinweis vollständig zeigen** → „Zustimmen“.
+1. Birdy Stopp öffnen (Handy auf Englisch) → „Turn on accessibility service“ → **den Hinweis vollständig zeigen** → „Agree“.
 2. „Birdy Stopp“ einschalten.
-3. YouTube öffnen, ein normales Video zeigen, dann auf „Shorts“ tippen → die Sperrseite erscheint → „Alles klar“.
+3. YouTube öffnen, ein normales Video zeigen, dann auf „Shorts“ tippen → die Sperrseite erscheint → „Got it“.
 4. In Birdy Stopp eine Zeit am Tag wählen, Shorts öffnen → die Leiste läuft.
 5. Zeigen, wie man die Bedienungshilfe wieder ausschaltet.
 

@@ -47,11 +47,10 @@ public class BlockActivity extends Activity {
         Feeds.Feed feed = Feeds.Feed.valueOf(intent.getStringExtra(FEED));
         int minutes = Feeds.allowedMinutes(this, feed);
         ((TextView) findViewById(R.id.block_title)).setText(
-                minutes == 0 ? feed.label + " bleiben zu." : "Genug " + feed.label + " für heute.");
+                getString(minutes == 0 ? R.string.block_title_none : R.string.block_title_time, feed.label));
         ((TextView) findViewById(R.id.block_text)).setText(
-                minutes == 0 ? "Du hast sie gesperrt, du Hund! Der Rest von " + feed.app + " bleibt offen."
-                : minutes == 1 ? "Deine Minute ist um. Morgen hast du wieder eine."
-                : "Deine " + minutes + " Minuten sind um. Morgen hast du wieder welche.");
+                minutes == 0 ? getString(R.string.block_text_none, feed.app)
+                : getResources().getQuantityString(R.plurals.block_text_time, minutes, minutes));
     }
 
     private void goHome() {
