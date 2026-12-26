@@ -3,7 +3,7 @@
 Blocks YouTube Shorts and Instagram Reels. YouTube and Instagram themselves keep working.
 
 <p align="center">
-  <img src="docs/images/app.png" width="90%" alt="Three screens: the setup, 15 minutes of Reels left, and the block screen “Enough Reels for today.”">
+  <img src="docs/images/app.png" width="90%" alt="Three screens: the setup, 11 minutes of Reels left, and the block screen “Enough Reels for today.”">
 </p>
 
 - **Right away or after your time:** Shorts and Reels each get their own minutes a day, or none at all.

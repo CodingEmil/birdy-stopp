@@ -76,4 +76,5 @@ Birdy Stop gehört nicht zu YouTube, Google, Instagram oder Meta und wird von ih
 |---|---|
 | `icon-512.png` | App-Symbol |
 | `feature-1024x500.png` | Vorstellungsgrafik |
-| `screenshot-1-…` bis `screenshot-5-…` | Screenshots für Telefon, in dieser Reihenfolge (1080 × 1920) |
+| `screenshot-1-…` bis `screenshot-5-…` | Screenshots für Telefon, in dieser Reihenfolge (1344 × 2992, Pixel 10 Pro XL) |
+| `9x16/screenshot-…` | dieselben in 1080 × 1920, falls die Console genau 9:16 verlangt |

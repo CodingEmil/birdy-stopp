@@ -9,6 +9,7 @@
 
 ### Fixed
 - **Your own number of minutes:** Typing replaces the old number instead of adding to it.
+- **Big figure:** A 3 is no longer cut off at the left edge.
 
 ## 1.0-beta.2
 
