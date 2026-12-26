@@ -15,7 +15,7 @@ Stand der Google-Regeln: Dezember 2026. Paketname `birdy.stop`, nach dem ersten 
 
 **App erstellen:** Name und Texte aus [listing.md](listing.md), Standardsprache **Englisch (USA)**, App, kostenlos. Deutsch danach als Übersetzung hinzufügen (Store-Eintrag → Übersetzungen verwalten). Kategorie: Produktivität.
 
-Danach das Dienstkonto von Birdy unter „Nutzer und Berechtigungen“ auch für diese App freigeben. Ab dann lädt die CI jeden Tag `v*` hoch, ohne weitere Angabe in den internen Test und als Entwurf. Repo-Variablen: `PLAY_TRACK` (z. B. `alpha`, `production`) und `PLAY_STATUS` (`completed`, sobald die App in der Console kein Entwurf mehr ist).
+**Automatischer Upload** (eingerichtet am 26.12.2026): Das Dienstkonto von Birdy hat Zugriff auf diese App, sein Schlüssel liegt im Secret `PLAY_SERVICE_ACCOUNT_JSON`. Die CI lädt jeden Tag `v*` in den internen Test hoch und gibt ihn dort frei. Repo-Variablen: `PLAY_STATUS` = `completed` (`draft` = nur Entwurf), `PLAY_TRACK` = anderer Track für alle Tags (z. B. `alpha`). Eine vorhandene Version in einen anderen Track bringen: `gh workflow run build.yml --ref v1.0 -f play_track=alpha`.
 
 **App-Inhalte**
 
