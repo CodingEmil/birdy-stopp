@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One feed: what it gets a day, and what is left of it. Included once for Reels and once for Shorts. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/tile"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/feed_name"
+            style="@style/Stopp.Text"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/manrope_700"
+            android:textColor="@color/ink"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/feed_left"
+            style="@style/Stopp.Text"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <RadioGroup
+        android:id="@+id/feed_choices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-6dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <RadioButton android:id="@+id/choice_0" style="@style/Stopp.Chip" android:text="Zu" />
+        <RadioButton android:id="@+id/choice_15" style="@style/Stopp.Chip" android:contentDescription="15 Minuten am Tag" android:text="15" />
+        <RadioButton android:id="@+id/choice_30" style="@style/Stopp.Chip" android:contentDescription="30 Minuten am Tag" android:text="30" />
+        <RadioButton android:id="@+id/choice_60" style="@style/Stopp.Chip" android:contentDescription="60 Minuten am Tag" android:text="60" />
+        <RadioButton android:id="@+id/choice_own" style="@style/Stopp.Chip" />
+    </RadioGroup>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="figure_height">284dp</dimen>
+    <dimen name="figure_top">-14dp</dimen>
+    <dimen name="figure_bottom">-34dp</dimen>
+</resources>

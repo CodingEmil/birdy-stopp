@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hallmark theme "Squeeze": a drenched forest green, warm white, peach for controls only. No greys, no second accent. -->
+<resources>
+    <color name="paper">#075930</color> <!-- the ground -->
+    <color name="tile">#1B6B3E</color> <!-- tiles, a step lighter -->
+    <color name="deep">#004523</color> <!-- chips at rest, the block screen -->
+    <color name="rule">#3C8256</color> <!-- the outline of quiet buttons -->
+    <color name="ink">#FDFCF8</color> <!-- headings, figures, labels -->
+    <color name="muted">#D1E4D4</color> <!-- running text -->
+    <color name="peach">#FFB37C</color> <!-- only what can be tapped or is chosen -->
+    <color name="peach_pressed">#F68953</color>
+    <color name="peach_ink">#4A2010</color> <!-- text on peach -->
+    <color name="focus">#FFD060</color> <!-- keyboard focus -->
+    <color name="card">#F9F5EC</color> <!-- dialogs and menus -->
+    <color name="card_ink">#032617</color> <!-- text on them -->
+    <color name="card_muted">#445F50</color>
+</resources>

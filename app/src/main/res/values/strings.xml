@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feed_service_description">Verlässt YouTube Shorts und Instagram Reels automatisch, sofort oder wenn deine Zeit für heute um ist. Birdy Stopp schaut dafür nur in YouTube und Instagram, und dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im Bild-im-Bild-Fenster (das es dann schließt). Texte, Nachrichten und Eingaben liest es nicht.</string>
+</resources>

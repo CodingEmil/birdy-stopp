@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The big figure. Its line is taller than its digits, so the margins pull the neighbours into the empty part. -->
+    <dimen name="figure_height">208dp</dimen>
+    <dimen name="figure_top">-4dp</dimen>
+    <dimen name="figure_bottom">-26dp</dimen>
+</resources>

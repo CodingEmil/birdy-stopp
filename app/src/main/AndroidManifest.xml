@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No permissions at all, above all no internet: the app cannot send anything. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Birdy Stopp"
+        android:theme="@style/Theme.Stopp">
+
+        <!-- clearTaskOnLaunch: opening it again shows the app, not the accessibility settings it led to. -->
+        <activity
+            android:name=".MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Covers YouTube or Instagram when a feed is closed; own task, so leaving it never returns into the app. -->
+        <activity
+            android:name=".BlockActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="birdy.stopp.block"
+            android:theme="@style/Theme.Stopp.Block" />
+
+        <!-- Leaves the short-video feeds of YouTube and Instagram (see res/xml/feed_service.xml). Do not rename the
+             class: Android would treat it as a new service and switch it off on every phone. -->
+        <service
+            android:name=".FeedService"
+            android:exported="true"
+            android:label="Birdy Stopp"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/feed_service" />
+        </service>
+    </application>
+</manifest>

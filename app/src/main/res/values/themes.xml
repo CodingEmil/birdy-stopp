@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="NewApi"> <!-- older versions skip what they do not know -->
+    <!-- Bar colors only matter below Android 15 (edge-to-edge there). -->
+    <style name="Theme.Stopp" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:colorAccent">@color/peach</item>
+        <item name="android:fontFamily">@font/manrope_500</item>
+        <item name="android:alertDialogTheme">@style/Stopp.Dialog</item>
+        <item name="android:popupMenuStyle">@style/Stopp.Popup</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/Stopp.PopupText</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/Stopp.PopupText</item>
+    </style>
+
+    <!-- The block screen: its deeper green from the first frame, without the app icon Android 12+ would flash first. -->
+    <style name="Theme.Stopp.Block">
+        <item name="android:windowBackground">@color/deep</item>
+        <item name="android:colorBackground">@color/deep</item>
+        <item name="android:statusBarColor">@color/deep</item>
+        <item name="android:navigationBarColor">@color/deep</item>
+        <item name="android:windowSplashScreenBackground">@color/deep</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+
+    <style name="Stopp.Dialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog</item>
+        <item name="android:fontFamily">@font/manrope_700</item>
+        <item name="android:colorAccent">@color/card_ink</item>
+        <item name="android:textColorPrimary">@color/card_ink</item>
+        <item name="android:buttonBarButtonStyle">@style/Stopp.DialogButton</item>
+    </style>
+
+    <style name="Stopp.DialogButton" parent="@android:style/Widget.Material.Light.Button.Borderless.Colored">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/card_ink</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Stopp.Popup" parent="@android:style/Widget.Material.Light.PopupMenu">
+        <item name="android:popupBackground">@drawable/popup</item>
+    </style>
+
+    <style name="Stopp.PopupText" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Large">
+        <item name="android:fontFamily">@font/manrope_700</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/card_ink</item>
+    </style>
+
+    <!-- Headings and figures: Gabarito, tight. -->
+    <style name="Stopp.Head" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/gabarito</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:letterSpacing">-0.025</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Stopp.Text" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/manrope_500</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Stopp.Button" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:background">@drawable/button</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item> <!-- the drawable shows it, in shape -->
+        <item name="android:fontFamily">@font/manrope_700</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/peach_ink</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="Stopp.Button.Quiet">
+        <item name="android:background">@drawable/button_quiet</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- One choice in a tile; five of them share the row. -->
+    <style name="Stopp.Chip" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/chip</item>
+        <item name="android:button">@null</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="android:fontFamily">@font/manrope_700</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:saveEnabled">false</item> <!-- both tiles use the same ids; the settings hold the state -->
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

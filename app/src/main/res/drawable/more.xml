@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Mehr" at the top: a pill 36dp high inside a touch target of 48dp. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <inset android:insetTop="6dp" android:insetBottom="6dp"><shape><solid android:color="@color/deep" /><corners android:radius="18dp" /></shape></inset>
+    </item>
+    <item android:state_focused="true">
+        <inset android:insetTop="6dp" android:insetBottom="6dp"><shape><solid android:color="@color/tile" /><stroke android:width="3dp" android:color="@color/focus" /><corners android:radius="18dp" /></shape></inset>
+    </item>
+    <item>
+        <inset android:insetTop="6dp" android:insetBottom="6dp"><shape><solid android:color="@color/tile" /><corners android:radius="18dp" /></shape></inset>
+    </item>
+</selector>

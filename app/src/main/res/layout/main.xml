@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The whole app: today's time left as one big figure (or what is left to set up), then a tile per feed. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:defaultFocusHighlightEnabled="false"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Stopp.Head"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="Birdy Stopp"
+                android:textSize="23sp" />
+
+            <Button
+                android:id="@+id/more"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/more"
+                android:defaultFocusHighlightEnabled="false"
+                android:fontFamily="@font/manrope_700"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:paddingHorizontal="16dp"
+                android:stateListAnimator="@null"
+                android:text="Mehr"
+                android:textAllCaps="false"
+                android:textColor="@color/ink"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Once the accessibility service is on. -->
+        <LinearLayout
+            android:id="@+id/running"
+            android:clipChildren="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- In dp and shrinking to fit: "Zu" and "120" take the same room as "11". -->
+            <TextView
+                android:id="@+id/figure"
+                style="@style/Stopp.Head"
+                android:layout_height="@dimen/figure_height"
+                android:layout_marginStart="-14dp"
+                android:layout_marginTop="@dimen/figure_top"
+                android:layout_marginBottom="@dimen/figure_bottom"
+                android:autoSizeMaxTextSize="236dp"
+                android:autoSizeMinTextSize="72dp"
+                android:autoSizeStepGranularity="4dp"
+                android:autoSizeTextType="uniform"
+                android:gravity="bottom"
+                android:paddingStart="8dp"
+                android:paddingEnd="0dp"
+                android:letterSpacing="-0.02"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/unit"
+                style="@style/Stopp.Head"
+                android:layout_marginTop="8dp"
+                android:textSize="32sp" />
+
+            <TextView
+                android:id="@+id/birdy_too"
+                style="@style/Stopp.Text"
+                android:layout_marginTop="12dp"
+                android:text="Der Birdy-Launcher sperrt hier auch schon. Eine von beiden Bedienungshilfen reicht."
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Until then. -->
+        <LinearLayout
+            android:id="@+id/setup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Stopp.Head"
+                android:layout_marginTop="28dp"
+                android:lineSpacingMultiplier="0.96"
+                android:text="Einmal einschalten, dann ist Ruhe."
+                android:textSize="50sp" />
+
+            <TextView
+                style="@style/Stopp.Text"
+                android:layout_marginTop="16dp"
+                android:text="Wähle in den Bedienungshilfen „Birdy Stopp“ und schalte es ein. YouTube und Instagram bleiben nutzbar." />
+
+            <Button
+                android:id="@+id/action"
+                style="@style/Stopp.Button"
+                android:layout_marginTop="24dp"
+                android:text="Bedienungshilfe einschalten" />
+
+            <!-- Only for installs from outside the Play Store. -->
+            <Button
+                android:id="@+id/restricted"
+                style="@style/Stopp.Button.Quiet"
+                android:layout_marginTop="12dp"
+                android:text="Der Schalter ist ausgegraut" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="28dp" />
+
+        <include
+            android:id="@+id/reels"
+            layout="@layout/feed" />
+
+        <include
+            android:id="@+id/shorts"
+            layout="@layout/feed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>

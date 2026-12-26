@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Minutes field for a time of one's own (built in code). -->
+    <item name="own_minutes" type="id" />
+</resources>

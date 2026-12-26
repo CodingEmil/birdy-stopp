@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "b." in Gabarito: Birdy's b and a full stop. On the 108dp adaptive-icon canvas, inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/ink"
+        android:pathData="M47.79 77Q43.62 77 40.48 74.93Q37.33 72.86 35.56 69.02Q33.79 65.19 33.79 59.9Q33.79 54.25 35.51 50.45Q37.23 46.64 40.35 44.73Q43.47 42.82 47.69 42.82Q52.05 42.82 55.45 45.01Q58.84 47.2 60.77 51.06Q62.71 54.91 62.71 59.9Q62.71 64.83 60.8 68.72Q58.89 72.61 55.55 74.8Q52.2 77 47.79 77ZM29.29 76.13V31H40.03V53.24H39.42V67.25H40.03L37.27 76.13ZM45.68 66.68Q48.27 66.68 50.03 64.77Q51.79 62.85 51.79 59.9Q51.79 56.96 50.03 55.02Q48.27 53.09 45.68 53.09Q43.11 53.09 41.3 55.02Q39.5 56.96 39.5 59.91Q39.5 62.87 41.3 64.78Q43.11 66.68 45.68 66.68Z" />
+    <path
+        android:fillColor="@color/peach"
+        android:pathData="M70.21,64.50h4.5a4,4 0 0 1 4,4v4.5a4,4 0 0 1 -4,4h-4.5a4,4 0 0 1 -4,-4v-4.5a4,4 0 0 1 4,-4z" />
+</vector>

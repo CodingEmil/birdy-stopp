@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One choice of minutes: sunk into the tile, peach once chosen. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:state_focused="true">
+        <shape><solid android:color="@color/peach" /><stroke android:width="3dp" android:color="@color/ink" /><corners android:radius="16dp" /></shape>
+    </item>
+    <item android:state_checked="true">
+        <shape><solid android:color="@color/peach" /><corners android:radius="16dp" /></shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape><solid android:color="@color/rule" /><corners android:radius="16dp" /></shape>
+    </item>
+    <item android:state_focused="true">
+        <shape><solid android:color="@color/deep" /><stroke android:width="3dp" android:color="@color/focus" /><corners android:radius="16dp" /></shape>
+    </item>
+    <item>
+        <shape><solid android:color="@color/deep" /><corners android:radius="16dp" /></shape>
+    </item>
+</selector>
