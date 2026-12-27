@@ -3,6 +3,8 @@
     <string name="feed_service_description">Verlässt YouTube Shorts und Instagram Reels automatisch, sofort oder wenn deine Zeit für heute um ist. Birdy Stop schaut dafür nur in YouTube und Instagram, und dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im Bild-im-Bild-Fenster (das es dann schließt). Texte, Nachrichten und Eingaben liest es nicht.</string>
     <string name="more">Mehr</string>
     <string name="menu_service">Bedienungshilfe</string>
+    <string name="service_on">an</string>
+    <string name="service_off">aus</string>
     <string name="privacy">Datenschutz</string>
     <string name="version">Version %s</string>
 
@@ -11,12 +13,20 @@
     <string name="setup_action">Bedienungshilfe einschalten</string>
     <string name="setup_restricted">Der Schalter ist ausgegraut</string>
     <string name="restricted_title">So wird er frei</string>
-    <string name="restricted_text">Android sperrt den Schalter bei Apps, die nicht aus dem Play Store kommen.\n\nÖffne die App-Info, tippe oben rechts auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“. Danach lässt er sich einschalten.</string>
+    <string name="restricted_why">Android sperrt den Schalter bei Apps, die nicht aus dem Play Store kommen.</string>
+    <string name="restricted_1">Öffne die App-Info.</string>
+    <string name="restricted_2">Tippe oben rechts auf ⋮.</string>
+    <string name="restricted_3">Wähle „Eingeschränkte Einstellungen zulassen“. Danach lässt er sich einschalten.</string>
     <string name="restricted_open">App-Info öffnen</string>
     <string name="close">Schließen</string>
 
     <string name="disclosure_title">Birdy Stop nutzt eine Bedienungshilfe</string>
-    <string name="disclosure_text">Birdy Stop nutzt die Android-Bedienungshilfe (AccessibilityService), um Shorts und Reels zu erkennen und zu verlassen. Sie ist nur in YouTube und Instagram aktiv und prüft dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im kleinen Bild-im-Bild-Fenster. Ist er gesperrt, drückt Birdy Stop für dich „Zurück“, bei Bedarf auch „Home“, und zeigt seine Sperrseite. Ein Bild-im-Bild-Fenster zieht es auf „Schließen“.\n\nBirdy Stop liest keine Texte, Kommentare, Nachrichten oder Eingaben und schaut in keine anderen Apps. Gespeichert wird nur, wie lange Shorts und Reels heute liefen, und nur auf diesem Gerät. Übertragen wird nichts.\n\nDu kannst sie jederzeit in den Bedienungshilfen wieder ausschalten.</string>
+    <string name="disclosure_does_title">Was sie tut</string>
+    <string name="disclosure_does">Birdy Stop nutzt die Android-Bedienungshilfe (AccessibilityService), um Shorts und Reels zu erkennen und zu verlassen. Sie ist nur in YouTube und Instagram aktiv und prüft dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im kleinen Bild-im-Bild-Fenster. Ist er gesperrt, drückt Birdy Stop für dich „Zurück“, bei Bedarf auch „Home“, und zeigt seine Sperrseite. Ein Bild-im-Bild-Fenster zieht es auf „Schließen“.</string>
+    <string name="disclosure_never_title">Was sie nicht tut</string>
+    <string name="disclosure_never">Birdy Stop liest keine Texte, Kommentare, Nachrichten oder Eingaben und schaut in keine anderen Apps. Gespeichert wird nur, wie lange Shorts und Reels heute liefen, und nur auf diesem Gerät. Übertragen wird nichts.</string>
+    <string name="disclosure_off_title">Du entscheidest</string>
+    <string name="disclosure_off">Du kannst sie jederzeit in den Bedienungshilfen wieder ausschalten.</string>
     <string name="decline">Ablehnen</string>
     <string name="agree">Zustimmen</string>
 
@@ -38,7 +48,8 @@
     <string name="choice_free_description">Nicht gesperrt, ändern</string>
     <string name="choice_own_description">%s, ändern</string>
     <string name="own_title">Wie viele Minuten %s am Tag?</string>
-    <string name="own_hint">Minuten</string>
+    <string name="own_less">5 Minuten weniger</string>
+    <string name="own_more">5 Minuten mehr</string>
     <string name="own_free">Nicht sperren</string>
     <string name="cancel">Abbrechen</string>
     <string name="save">Speichern</string>

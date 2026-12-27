@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every pop-up of the app: comes up from the bottom, one heading, a body, at most one peach button. See Sheet.java. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sheet"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:id="@+id/sheet_title"
+        style="@style/Stopp.Head"
+        android:accessibilityHeading="true"
+        android:lineSpacingMultiplier="0.98"
+        android:textSize="32sp" />
+
+    <!-- Scrolls when the text does not fit; the buttons stay in view. -->
+    <ScrollView
+        android:id="@+id/sheet_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_weight="1"
+        android:fadingEdgeLength="24dp"
+        android:requiresFadingEdge="vertical"
+        android:scrollbars="none"
+        tools:ignore="InefficientWeight" /> <!-- as high as its text, less only if it must -->
+
+    <LinearLayout
+        android:id="@+id/sheet_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/sheet_quiet"
+            style="@style/Stopp.Button.Quiet"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/sheet_main"
+            style="@style/Stopp.Button"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/sheet_link"
+        style="@style/Stopp.Button.Link"
+        android:layout_marginTop="4dp"
+        android:visibility="gone" />
+</LinearLayout>

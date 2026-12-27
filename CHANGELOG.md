@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.0-beta.4
+
+### Changed
+- **Pop-ups in the look of the app:** They come up from the bottom in green, with the big type and the same buttons as everywhere else.
+- **Your own number of minutes:** Plus and minus change it in steps of five. Tap the number to type one.
+- **"More" shows whether the accessibility service is on.**
+- **"No" instead of "0":** The choice now says the same as the big figure.
+
 ## 1.0-beta.3
 
 ### Changed

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView style="@style/Stopp.Label" android:text="@string/disclosure_does_title" />
+    <TextView style="@style/Stopp.Text.Small" android:layout_marginTop="4dp" android:text="@string/disclosure_does" />
+    <TextView style="@style/Stopp.Label" android:layout_marginTop="16dp" android:text="@string/disclosure_never_title" />
+    <TextView style="@style/Stopp.Text.Small" android:layout_marginTop="4dp" android:text="@string/disclosure_never" />
+    <TextView style="@style/Stopp.Label" android:layout_marginTop="16dp" android:text="@string/disclosure_off_title" />
+    <TextView style="@style/Stopp.Text.Small" android:layout_marginTop="4dp" android:text="@string/disclosure_off" />
+</LinearLayout>

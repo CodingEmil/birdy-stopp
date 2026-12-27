@@ -9,13 +9,12 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
-import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Rect;
-import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.EditText;
@@ -35,7 +34,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
-import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.shadows.ShadowDialog;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 36)
@@ -151,10 +150,14 @@ public class StoppTest {
 
         a.findViewById(R.id.action).performClick();
         assertNull("nothing opens before the user agrees", shadowOf(a).getNextStartedActivity());
-        AlertDialog d = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
-        assertEquals("Birdy Stop uses an accessibility service", shadowOf(d).getTitle().toString());
-        d.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
-        shadowOf(Looper.getMainLooper()).idle();
+        Dialog d = ShadowDialog.getLatestDialog();
+        assertEquals("Birdy Stop uses an accessibility service", ((TextView) d.findViewById(R.id.sheet_title)).getText().toString());
+        d.findViewById(R.id.sheet_quiet).performClick();
+        assertFalse(d.isShowing());
+        assertNull("declined: nothing opens", shadowOf(a).getNextStartedActivity());
+
+        a.findViewById(R.id.action).performClick();
+        ShadowDialog.getLatestDialog().findViewById(R.id.sheet_main).performClick();
         assertEquals(Settings.ACTION_ACCESSIBILITY_SETTINGS, shadowOf(a).getNextStartedActivity().getAction());
     }
 
@@ -221,17 +224,20 @@ public class StoppTest {
         View own = tile(a, Feeds.Feed.REELS).findViewById(R.id.choice_own);
         own.performClick();
         assertTrue("nothing changes until it is saved", chosen(a, Feeds.Feed.REELS, R.id.choice_0));
-        AlertDialog ask = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
-        ((EditText) ask.findViewById(R.id.own_minutes)).setText("45");
-        ask.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
-        shadowOf(Looper.getMainLooper()).idle();
+        Dialog ask = ShadowDialog.getLatestDialog();
+        EditText minutes = ask.findViewById(R.id.own_minutes);
+        minutes.setText("42");
+        ask.findViewById(R.id.minutes_less).performClick();
+        assertEquals("steps to the next five", "40", minutes.getText().toString());
+        ask.findViewById(R.id.minutes_more).performClick();
+        assertEquals("45", minutes.getText().toString());
+        ask.findViewById(R.id.sheet_main).performClick();
         assertEquals(45, Feeds.allowedMinutes(a, Feeds.Feed.REELS));
         assertTrue(chosen(a, Feeds.Feed.REELS, R.id.choice_own));
         assertEquals("45", ((TextView) own).getText().toString());
 
         own.performClick();
-        ((AlertDialog) ShadowAlertDialog.getLatestAlertDialog()).getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
-        shadowOf(Looper.getMainLooper()).idle();
+        ShadowDialog.getLatestDialog().findViewById(R.id.sheet_link).performClick();
         assertFalse(Feeds.blocked(a, Feeds.Feed.REELS));
         assertEquals("Free", text(a, R.id.figure));
         assertEquals("not blocked", left(a, Feeds.Feed.REELS));

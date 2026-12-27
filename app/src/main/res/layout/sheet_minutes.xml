@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A time of one's own: the big figure of the main screen, to step or to type into. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/minutes_less"
+        style="@style/Stopp.Step"
+        android:contentDescription="@string/own_less"
+        android:src="@drawable/ic_minus" />
+
+    <!-- In dp, so four digits fit whatever the font size. -->
+    <EditText
+        android:id="@+id/own_minutes"
+        style="@style/Stopp.Head"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:accessibilityLiveRegion="polite"
+        android:background="@null"
+        android:gravity="center"
+        android:hint="@string/own_hint"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        android:maxLength="4"
+        android:selectAllOnFocus="true"
+        android:textColorHighlight="@color/rule"
+        android:textColorHint="@color/rule"
+        android:textSize="88dp"
+        tools:ignore="SpUsage" />
+
+    <ImageButton
+        android:id="@+id/minutes_more"
+        style="@style/Stopp.Step"
+        android:contentDescription="@string/own_more"
+        android:src="@drawable/ic_plus" />
+</LinearLayout>

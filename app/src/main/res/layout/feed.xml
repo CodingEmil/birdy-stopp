@@ -15,12 +15,9 @@
 
         <TextView
             android:id="@+id/feed_name"
-            style="@style/Stopp.Text"
+            style="@style/Stopp.Label"
             android:layout_width="0dp"
-            android:layout_weight="1"
-            android:fontFamily="@font/manrope_700"
-            android:textColor="@color/ink"
-            android:textSize="16sp" />
+            android:layout_weight="1" />
 
         <TextView
             android:id="@+id/feed_left"

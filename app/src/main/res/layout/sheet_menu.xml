@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/menu_service"
+        style="@style/Stopp.Row">
+
+        <TextView
+            style="@style/Stopp.Label"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/menu_service" />
+
+        <TextView
+            android:id="@+id/menu_service_state"
+            style="@style/Stopp.Text.Small"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="12dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/menu_privacy"
+        style="@style/Stopp.Row"
+        android:layout_marginTop="12dp">
+
+        <TextView style="@style/Stopp.Label" android:text="@string/privacy" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/menu_version"
+        style="@style/Stopp.Text.Small"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="8dp" />
+</LinearLayout>

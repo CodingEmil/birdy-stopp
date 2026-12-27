@@ -51,6 +51,7 @@ Plain Java on the Android framework, no dependency in the APK.
 | `Feeds` | View ids of the players, settings, today's time |
 | `FeedService` | Accessibility service: recognises the player and leaves it |
 | `TimeBar` | The bar with the time left |
+| `Sheet` | Every pop-up of the app |
 | `BlockActivity` | Block screen over YouTube or Instagram |
 | `MainActivity` | The app itself: time left, minutes, setup |
 

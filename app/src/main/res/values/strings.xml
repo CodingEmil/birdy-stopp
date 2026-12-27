@@ -4,6 +4,8 @@
     <string name="feed_service_description">Leaves YouTube Shorts and Instagram Reels automatically, right away or once your time for today is up. Birdy Stop looks only into YouTube and Instagram for this, and there only at whether the Shorts or Reels player is open, also in a picture-in-picture window (which it then closes). It does not read texts, messages or input.</string>
     <string name="more">More</string>
     <string name="menu_service">Accessibility service</string>
+    <string name="service_on">on</string>
+    <string name="service_off">off</string>
     <string name="privacy">Privacy</string>
     <string name="version">Version %s</string>
 
@@ -12,12 +14,20 @@
     <string name="setup_action">Turn on accessibility service</string>
     <string name="setup_restricted">The switch is greyed out</string>
     <string name="restricted_title">How to unlock it</string>
-    <string name="restricted_text">Android locks the switch for apps that do not come from the Play Store.\n\nOpen the app info, tap ⋮ at the top right and choose “Allow restricted settings”. Then you can turn it on.</string>
+    <string name="restricted_why">Android locks the switch for apps that do not come from the Play Store.</string>
+    <string name="restricted_1">Open the app info.</string>
+    <string name="restricted_2">Tap ⋮ at the top right.</string>
+    <string name="restricted_3">Choose “Allow restricted settings”. Then you can turn it on.</string>
     <string name="restricted_open">Open app info</string>
     <string name="close">Close</string>
 
     <string name="disclosure_title">Birdy Stop uses an accessibility service</string>
-    <string name="disclosure_text">Birdy Stop uses Android’s accessibility service (AccessibilityService) to recognise Shorts and Reels and leave them. It is active only in YouTube and Instagram, and checks there only whether the Shorts or Reels player is open, also in the small picture-in-picture window. If it is blocked, Birdy Stop presses Back for you, and Home if needed, and shows its block screen. It drags a picture-in-picture window onto “Close”.\n\nBirdy Stop does not read texts, comments, messages or input, and looks into no other app. It stores only how long Shorts and Reels played today, and only on this device. Nothing is transmitted.\n\nYou can turn it off again in the accessibility settings at any time.</string>
+    <string name="disclosure_does_title">What it does</string>
+    <string name="disclosure_does">Birdy Stop uses Android’s accessibility service (AccessibilityService) to recognise Shorts and Reels and leave them. It is active only in YouTube and Instagram, and checks there only whether the Shorts or Reels player is open, also in the small picture-in-picture window. If it is blocked, Birdy Stop presses Back for you, and Home if needed, and shows its block screen. It drags a picture-in-picture window onto “Close”.</string>
+    <string name="disclosure_never_title">What it does not do</string>
+    <string name="disclosure_never">Birdy Stop does not read texts, comments, messages or input, and looks into no other app. It stores only how long Shorts and Reels played today, and only on this device. Nothing is transmitted.</string>
+    <string name="disclosure_off_title">You decide</string>
+    <string name="disclosure_off">You can turn it off again in the accessibility settings at any time.</string>
     <string name="decline">Decline</string>
     <string name="agree">Agree</string>
 
@@ -34,14 +44,19 @@
     <string name="feed_left" tools:ignore="PluralsCandidate">%d left</string>
     <string name="feed_used_up">used up</string>
     <string name="feed_free">not blocked</string>
-    <string name="choice_none">0</string>
+    <string name="choice_none">No</string>
     <string name="choice_none_description">Always blocked</string>
     <string name="choice_other">Another time</string>
     <string name="choice_free_description">Not blocked, change</string>
     <string name="choice_own_description">%s, change</string>
     <string name="own_title">How many minutes of %s a day?</string>
-    <string name="own_hint">Minutes</string>
+    <string name="own_less">5 minutes less</string>
+    <string name="own_more">5 minutes more</string>
     <string name="own_free">Don’t block</string>
+    <string name="own_hint" translatable="false">0</string>
+    <string name="step_1" translatable="false">1</string>
+    <string name="step_2" translatable="false">2</string>
+    <string name="step_3" translatable="false">3</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
 

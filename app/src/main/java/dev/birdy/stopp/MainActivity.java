@@ -1,21 +1,14 @@
 package dev.birdy.stopp;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.text.InputType;
-import android.view.Gravity;
-import android.view.Menu;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.PopupMenu;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
@@ -28,8 +21,10 @@ public class MainActivity extends Activity {
     static final String PRIVACY_URL = "https://github.com/CodingEmil/birdy-stopp/blob/main/PRIVACY.md";
     private static final int[] CHOICES = {R.id.choice_0, R.id.choice_15, R.id.choice_30, R.id.choice_60};
     private static final int[] MINUTES = {0, 15, 30, 60};
+    private static final int STEP = 5, FIRST_OWN = 10; // a time of one's own
 
     private Feeds.Feed changed; // the feed changed last on this screen: the figure shows that one
+    private Sheet sheet; // the last pop-up shown
 
     @Override
     protected void onCreate(Bundle state) {
@@ -38,7 +33,7 @@ public class MainActivity extends Activity {
         for (Feeds.Feed feed : Feeds.Feed.values()) bind(feed);
         findViewById(R.id.action).setOnClickListener(v -> disclose());
         findViewById(R.id.restricted).setOnClickListener(v -> explainRestricted());
-        findViewById(R.id.more).setOnClickListener(this::showMenu);
+        findViewById(R.id.more).setOnClickListener(v -> showMenu());
     }
 
     // Re-checked on every return, e.g. from the accessibility settings; today's minutes move on too.
@@ -46,6 +41,12 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         render();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (sheet != null) sheet.dismiss();
+        super.onDestroy();
     }
 
     private View tile(Feeds.Feed feed) {
@@ -153,57 +154,55 @@ public class MainActivity extends Activity {
                 : left == 0 ? getString(R.string.feed_used_up) : getString(R.string.feed_left, left));
     }
 
-    // The last chip: any number of minutes, or no block for this feed.
-    private void askOwn(Feeds.Feed feed) {
-        float dp = getResources().getDisplayMetrics().density;
-        int current = Feeds.allowedMinutes(this, feed);
-        EditText input = new EditText(this);
-        input.setId(R.id.own_minutes);
-        input.setHint(R.string.own_hint);
-        if (current > 0) input.setText(String.valueOf(current));
-        input.setSelectAllOnFocus(true); // typing replaces the old number
-        input.setSingleLine(true);
-        input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setTextColor(getColor(R.color.card_ink));
-        input.setHintTextColor(getColor(R.color.card_muted));
-        input.setBackgroundTintList(getColorStateList(R.color.card_ink));
-        FrameLayout box = new FrameLayout(this);
-        int pad = Math.round(24 * dp);
-        box.setPaddingRelative(pad, Math.round(8 * dp), pad, 0);
-        box.addView(input);
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(getString(R.string.own_title, feed.label))
-                .setView(box)
-                .setNegativeButton(R.string.cancel, null)
-                .setNeutralButton(R.string.own_free, (d, which) -> choose(feed, false, 0))
-                .setPositiveButton(R.string.save, (d, which) -> {
-                    int minutes;
-                    try {
-                        minutes = Integer.parseInt(input.getText().toString().trim());
-                    } catch (NumberFormatException e) { // empty or too long: keep what was set
-                        return;
-                    }
-                    choose(feed, true, Math.max(0, Math.min(minutes, Feeds.MAX_MINUTES)));
-                })
-                .create();
-        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
-        dialog.show();
+    private void show(Sheet next) {
+        sheet = next;
+        sheet.show();
     }
 
-    private void showMenu(View anchor) {
-        PopupMenu popup = new PopupMenu(this, anchor, Gravity.END);
-        Menu menu = popup.getMenu();
-        menu.add(R.string.menu_service).setOnMenuItemClickListener(i -> {
-            if (Feeds.serviceOn(this)) open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+    // The last chip: any number of minutes, or no block for this feed.
+    private void askOwn(Feeds.Feed feed) {
+        int current = Feeds.allowedMinutes(this, feed);
+        Sheet ask = new Sheet(this, getString(R.string.own_title, feed.label), R.layout.sheet_minutes);
+        EditText input = ask.findViewById(R.id.own_minutes);
+        input.setText(number(current > 0 ? current : FIRST_OWN));
+        // While typing, the keyboard needs the room on small screens.
+        input.setOnFocusChangeListener((v, typing) -> ask.findViewById(R.id.sheet_link).setVisibility(typing ? View.GONE : View.VISIBLE));
+        ask.findViewById(R.id.minutes_less).setOnClickListener(v -> step(input, -STEP));
+        ask.findViewById(R.id.minutes_more).setOnClickListener(v -> step(input, STEP));
+        show(ask.buttons(R.string.cancel, R.string.save, () -> {
+            int minutes = typed(input);
+            if (minutes >= 0) choose(feed, true, minutes); // empty: keep what was set
+        }).link(R.string.own_free, () -> choose(feed, false, 0)));
+    }
+
+    // The number in the field, -1 if there is none.
+    private static int typed(EditText input) {
+        try {
+            return Math.min(Integer.parseInt(input.getText().toString().trim()), Feeds.MAX_MINUTES);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    // To the next multiple of STEP, so 12 becomes 15 or 10.
+    private static void step(EditText input, int by) {
+        int now = Math.max(0, typed(input));
+        int next = by > 0 ? (now / STEP + 1) * STEP : (now - 1) / STEP * STEP;
+        input.setText(number(Math.max(0, Math.min(next, Feeds.MAX_MINUTES))));
+        input.clearFocus();
+    }
+
+    private void showMenu() {
+        Sheet menu = new Sheet(this, getString(R.string.more), R.layout.sheet_menu);
+        boolean on = Feeds.serviceOn(this);
+        ((TextView) menu.findViewById(R.id.menu_service_state)).setText(on ? R.string.service_on : R.string.service_off);
+        ((TextView) menu.findViewById(R.id.menu_version)).setText(getString(R.string.version, versionName()));
+        menu.onClick(R.id.menu_service, () -> {
+            if (on) open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
             else disclose();
-            return true;
         });
-        menu.add(R.string.privacy).setOnMenuItemClickListener(i -> {
-            openPrivacy();
-            return true;
-        });
-        menu.add(getString(R.string.version, versionName())).setEnabled(false);
-        popup.show();
+        menu.onClick(R.id.menu_privacy, this::openPrivacy);
+        show(menu);
     }
 
     // Android greys the accessibility switch out for apps from outside a store, until the user allows it.
@@ -213,23 +212,17 @@ public class MainActivity extends Activity {
     }
 
     private void explainRestricted() {
-        Dialogs.show(new AlertDialog.Builder(this)
-                .setTitle(R.string.restricted_title)
-                .setMessage(R.string.restricted_text)
-                .setNegativeButton(R.string.close, null)
-                .setPositiveButton(R.string.restricted_open, (d, w) -> open(new Intent(
+        show(new Sheet(this, getString(R.string.restricted_title), R.layout.sheet_restricted)
+                .buttons(R.string.close, R.string.restricted_open, () -> open(new Intent(
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)))));
     }
 
     // Shown every time before the user is sent to switch the accessibility service on: what the app does with it, what
     // it never does, and a choice. Google Play requires this "prominent disclosure" before the grant.
     private void disclose() {
-        Dialogs.show(new AlertDialog.Builder(this)
-                .setTitle(R.string.disclosure_title)
-                .setMessage(R.string.disclosure_text)
-                .setNegativeButton(R.string.decline, null)
-                .setNeutralButton(R.string.privacy, (d, w) -> openPrivacy())
-                .setPositiveButton(R.string.agree, (d, w) -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))));
+        show(new Sheet(this, getString(R.string.disclosure_title), R.layout.sheet_disclosure)
+                .buttons(R.string.decline, R.string.agree, () -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)))
+                .link(R.string.privacy, this::openPrivacy));
     }
 
     private void openPrivacy() {
