@@ -18,6 +18,7 @@ jobs:
           KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           APP: birdy.stop
           LANGUAGE_TAG: en-US
+        shell: bash # with pipefail
         run: |
           token=$(.github/scripts/play-token.sh); echo "::add-mask::$token"
           api() { curl -sS --fail-with-body -H "Authorization: Bearer $token" "$@"; }
@@ -37,4 +38,5 @@ jobs:
           for f in docs/play/9x16/screenshot-*.png; do
             api -X POST -H "Content-Type: image/png" --data-binary "@$f" "$base/upload/$images?uploadType=media" | jq -r '.image.id'
           done
-          api -X POST -H "Content-Length: 0" "$base/$app/edits/$edit:commit" | jq -r '"committed \(.id)"'
+          api -X POST -H "Content-Length: 0" "$base/$app/edits/$edit:commit" > commit.json || { jq -r '.error.message' commit.json; exit 1; }
+          echo "committed"
