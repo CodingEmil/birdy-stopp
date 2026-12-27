@@ -25,7 +25,7 @@
     <string name="disclosure_does_title">What it does</string>
     <string name="disclosure_does">Birdy Stop uses Android’s accessibility service (AccessibilityService) to recognise Shorts and Reels and leave them. It is active only in YouTube and Instagram, and checks there only whether the Shorts or Reels player is open, also in the small picture-in-picture window. If it is blocked, Birdy Stop presses Back for you, and Home if needed, and shows its block screen. It drags a picture-in-picture window onto “Close”.</string>
     <string name="disclosure_never_title">What it does not do</string>
-    <string name="disclosure_never">Birdy Stop does not read texts, comments, messages or input, and looks into no other app. It stores only how long Shorts and Reels played today, and only on this device. Nothing is transmitted.</string>
+    <string name="disclosure_never">Birdy Stop does not read texts, comments, messages or input, and looks into no other app. All it notes there is how long Shorts and Reels played today, and only on this device. Nothing is transmitted.</string>
     <string name="disclosure_off_title">You decide</string>
     <string name="disclosure_off">You can turn it off again in the accessibility settings at any time.</string>
     <string name="decline">Decline</string>
@@ -67,6 +67,26 @@
     <string name="notice_none">%s are blocked.</string>
     <string name="notice_time">%s are done for today.</string>
 
+    <string name="notice_last_minute">One minute of %s left.</string>
+    <string name="off_title">Off for now.</string>
+    <string name="off_text">Your limits are still here. Switch the accessibility service back on and they count again.</string>
+    <string name="off_action">Turn it back on</string>
+    <string name="menu_note">What you want the time for</string>
+    <string name="note_title">What do you want the time for?</string>
+    <string name="note_text">Birdy Stop reminds you of it when the time is up. In your own words, only on this phone.</string>
+    <string name="note_hint">Asleep before midnight</string>
+    <string name="note_skip">Skip</string>
+    <string name="note_label">You want the time for:</string>
+    <string name="raise_title_free">Stop blocking %s?</string>
+    <string name="raise_text">More time starts tomorrow. If you need it now, take it just for today: tomorrow everything is back as it was.</string>
+    <string name="raise_keep">Keep %d</string>
+    <string name="raise_keep_shut">Keep it shut</string>
+    <string name="raise_tomorrow">From tomorrow</string>
+    <string name="raise_today_wait">Just today, in %d s</string>
+    <string name="raise_today">Just today</string>
+    <string name="tomorrow_free">Not blocked from tomorrow</string>
+    <string name="tomorrow_none">Shut again tomorrow</string>
+
     <plurals name="minutes_a_day">
         <item quantity="one">%d minute a day</item>
         <item quantity="other">%d minutes a day</item>
@@ -78,5 +98,13 @@
     <plurals name="block_text_time" tools:ignore="ImpliedQuantity">
         <item quantity="one">Your minute is up. You get another one tomorrow.</item>
         <item quantity="other">Your %d minutes are up. You get more tomorrow.</item>
+    </plurals>
+    <plurals name="raise_title">
+        <item quantity="one">Raise %1$s to %2$d minute?</item>
+        <item quantity="other">Raise %1$s to %2$d minutes?</item>
+    </plurals>
+    <plurals name="tomorrow_minutes">
+        <item quantity="one">Tomorrow: %d minute</item>
+        <item quantity="other">Tomorrow: %d minutes</item>
     </plurals>
 </resources>

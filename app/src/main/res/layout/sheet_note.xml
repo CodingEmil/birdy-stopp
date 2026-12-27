@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView style="@style/Stopp.Text" android:text="@string/note_text" />
+
+    <EditText
+        android:id="@+id/note_input"
+        style="@style/Stopp.Label"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/field"
+        android:hint="@string/note_hint"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences|textMultiLine"
+        android:maxLength="80"
+        android:maxLines="3"
+        android:minHeight="56dp"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:textColorHighlight="@color/rule"
+        android:textColorHint="@color/muted"
+        android:textSize="18sp" />
+</LinearLayout>

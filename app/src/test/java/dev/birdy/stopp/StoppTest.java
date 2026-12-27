@@ -12,15 +12,18 @@ import static org.robolectric.Shadows.shadowOf;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Rect;
+import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.TextView;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -109,13 +112,13 @@ public class StoppTest {
     @Test
     public void anAllowanceLetsTheFeedPlayUntilTheDaysTimeIsSpent() {
         assertTrue("blocked right away without any setup", Feeds.usedUp(app, Feeds.Feed.SHORTS));
-        Feeds.setAllowedMinutes(app, Feeds.Feed.SHORTS, 15);
+        Feeds.setRule(app, Feeds.Feed.SHORTS, 15);
         Feeds.addUsed(app, Feeds.Feed.SHORTS, 14 * Feeds.MINUTE);
         assertFalse(Feeds.usedUp(app, Feeds.Feed.SHORTS));
         Feeds.addUsed(app, Feeds.Feed.SHORTS, Feeds.MINUTE);
         assertTrue(Feeds.usedUp(app, Feeds.Feed.SHORTS));
         assertEquals("Reels count on their own", 0, Feeds.usedTodayMs(app, Feeds.Feed.REELS));
-        Feeds.setBlocked(app, Feeds.Feed.SHORTS, false);
+        Feeds.setRule(app, Feeds.Feed.SHORTS, Feeds.FREE);
         assertFalse("switched off, nothing is blocked", Feeds.usedUp(app, Feeds.Feed.SHORTS));
     }
 
@@ -174,8 +177,8 @@ public class StoppTest {
     @Test
     public void theFigureIsTheTimeThatRunsOutFirst() {
         services(SERVICE);
-        Feeds.setAllowedMinutes(app, Feeds.Feed.SHORTS, 30);
-        Feeds.setAllowedMinutes(app, Feeds.Feed.REELS, 15);
+        Feeds.setRule(app, Feeds.Feed.SHORTS, 30);
+        Feeds.setRule(app, Feeds.Feed.REELS, 15);
         Feeds.addUsed(app, Feeds.Feed.REELS, 4 * Feeds.MINUTE);
         MainActivity a = open();
         assertEquals("11", text(a, R.id.figure));
@@ -245,6 +248,154 @@ public class StoppTest {
         assertTrue("a time blocks again", Feeds.blocked(a, Feeds.Feed.REELS));
     }
 
+    // The service has been running for a while, so the limits are no longer brand new.
+    private void settle() {
+        services(SERVICE);
+        SharedPreferences p = app.getSharedPreferences(Feeds.PREFS, Context.MODE_PRIVATE);
+        SharedPreferences.Editor e = p.edit().putBoolean("noteAsked", true)
+                .putLong("startedAt", System.currentTimeMillis() - 2 * Feeds.TRYING);
+        for (Feeds.Feed f : Feeds.Feed.values()) e.putLong(f.pref + "SetAt", System.currentTimeMillis() - 2 * Feeds.TRYING);
+        e.commit();
+    }
+
+    // As if the days stored for a feed were set yesterday.
+    private void nextDay(Feeds.Feed f) {
+        SharedPreferences p = app.getSharedPreferences(Feeds.PREFS, Context.MODE_PRIVATE);
+        for (String key : new String[] {"NextDay", "OnlyDay"}) {
+            if (p.contains(f.pref + key)) p.edit().putLong(f.pref + key, p.getLong(f.pref + key, 0) - 1).commit();
+        }
+    }
+
+    private static int tomorrowLine(MainActivity a, Feeds.Feed feed) {
+        return tile(a, feed).findViewById(R.id.feed_tomorrow).getVisibility();
+    }
+
+    private static String tomorrowText(MainActivity a, Feeds.Feed feed) {
+        return ((TextView) tile(a, feed).findViewById(R.id.feed_tomorrow)).getText().toString();
+    }
+
+    @Test
+    public void lessAppliesAtOnceMoreFromTomorrow() {
+        Feeds.Feed reels = Feeds.Feed.REELS;
+        Feeds.setRule(app, reels, 15);
+        settle();
+        MainActivity a = open();
+        tile(a, reels).findViewById(R.id.choice_30).performClick();
+        assertEquals("nothing changes before the answer", 15, Feeds.rule(a, reels));
+        assertTrue(chosen(a, reels, R.id.choice_15));
+        Dialog ask = ShadowDialog.getLatestDialog();
+        assertEquals("Raise Reels to 30 minutes?", ((TextView) ask.findViewById(R.id.sheet_title)).getText().toString());
+        assertEquals("Keep 15", ((TextView) ask.findViewById(R.id.sheet_main)).getText().toString());
+        ask.findViewById(R.id.sheet_quiet).performClick();
+        assertEquals(15, Feeds.rule(a, reels));
+        assertEquals("Tomorrow: 30 minutes", tomorrowText(a, reels));
+
+        tile(a, reels).findViewById(R.id.choice_15).performClick();
+        assertEquals("the chosen one again: stays tomorrow too", View.GONE, tomorrowLine(a, reels));
+        Feeds.setRuleFromTomorrow(app, reels, 30);
+        nextDay(reels);
+        assertEquals(30, Feeds.rule(app, reels));
+        assertEquals(View.GONE, tomorrowLine(open(), reels));
+
+        a = open();
+        tile(a, reels).findViewById(R.id.choice_0).performClick();
+        assertEquals("less applies at once", 0, Feeds.rule(a, reels));
+    }
+
+    @Test
+    public void moreJustForTodayTakesAShortWaitAndEndsByItself() {
+        Feeds.Feed shorts = Feeds.Feed.SHORTS;
+        settle(); // closed
+        MainActivity a = open();
+        tile(a, shorts).findViewById(R.id.choice_60).performClick();
+        Dialog ask = ShadowDialog.getLatestDialog();
+        TextView today = ask.findViewById(R.id.sheet_link);
+        assertFalse(today.isEnabled());
+        assertEquals("Just today, in 10 s", today.getText().toString());
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(MainActivity.WAIT_SECONDS + 1));
+        assertTrue(today.isEnabled());
+        assertEquals("Just today", today.getText().toString());
+        today.performClick();
+        assertEquals(60, Feeds.rule(a, shorts));
+        assertEquals("Shut again tomorrow", tomorrowText(a, shorts));
+
+        tile(a, shorts).findViewById(R.id.choice_60).performClick();
+        assertEquals("tapping it again does not make it the rule", 0, Feeds.tomorrow(a, shorts));
+        tile(a, shorts).findViewById(R.id.choice_30).performClick();
+        assertEquals(30, Feeds.rule(a, shorts));
+        assertEquals("less of an exception is still one", 0, Feeds.tomorrow(a, shorts));
+        nextDay(shorts);
+        assertEquals(0, Feeds.rule(app, shorts));
+    }
+
+    @Test
+    public void unblockingIsAskedAboutToo() {
+        settle();
+        MainActivity a = open();
+        tile(a, Feeds.Feed.REELS).findViewById(R.id.choice_own).performClick();
+        ShadowDialog.getLatestDialog().findViewById(R.id.sheet_link).performClick();
+        Dialog ask = ShadowDialog.getLatestDialog();
+        assertEquals("Stop blocking Reels?", ((TextView) ask.findViewById(R.id.sheet_title)).getText().toString());
+        ask.findViewById(R.id.sheet_main).performClick();
+        assertTrue(Feeds.blocked(a, Feeds.Feed.REELS));
+        Feeds.setRuleFromTomorrow(app, Feeds.Feed.REELS, Feeds.FREE);
+        assertTrue(Feeds.blocked(app, Feeds.Feed.REELS));
+        assertEquals("Not blocked from tomorrow", tomorrowText(open(), Feeds.Feed.REELS));
+        nextDay(Feeds.Feed.REELS);
+        assertFalse(Feeds.blocked(app, Feeds.Feed.REELS));
+    }
+
+    @Test
+    public void theOwnWordsAreAskedForOnceAndShownWhenItIsHard() {
+        services(SERVICE);
+        MainActivity a = open();
+        Dialog ask = ShadowDialog.getLatestDialog();
+        assertEquals("What do you want the time for?", ((TextView) ask.findViewById(R.id.sheet_title)).getText().toString());
+        ((EditText) ask.findViewById(R.id.note_input)).setText(" Asleep\nbefore midnight ");
+        ask.findViewById(R.id.sheet_main).performClick();
+        assertEquals("Asleep before midnight", Feeds.note(a));
+        ShadowDialog.reset();
+        settle();
+        a = open();
+        assertNull("asked once", ShadowDialog.getLatestDialog());
+
+        tile(a, Feeds.Feed.REELS).findViewById(R.id.choice_15).performClick();
+        assertEquals("Asleep before midnight",
+                ((TextView) ShadowDialog.getLatestDialog().findViewById(R.id.note)).getText().toString());
+        Intent reels = new Intent().putExtra(BlockActivity.FEED, "REELS");
+        BlockActivity b = Robolectric.buildActivity(BlockActivity.class, reels).setup().get();
+        assertEquals("Asleep before midnight", ((TextView) b.findViewById(R.id.note)).getText().toString());
+        Feeds.setNote(app, "");
+        b = Robolectric.buildActivity(BlockActivity.class, reels).setup().get();
+        assertEquals(View.GONE, b.findViewById(R.id.note).getVisibility());
+        assertEquals(View.GONE, b.findViewById(R.id.note_label).getVisibility());
+    }
+
+    @Test
+    public void whoeverSwitchedItOffIsWelcomedBack() {
+        assertEquals("Switch it on once, then enjoy the quiet.", text(open(), R.id.setup_title));
+        settle();
+        services(null);
+        assertEquals("Off for now.", text(open(), R.id.setup_title));
+    }
+
+    @Test
+    public void theLastMinuteIsAnnouncedOnceItStarts() {
+        assertTrue(Feeds.lastMinuteStarts(Feeds.MINUTE - 500, 15 * Feeds.MINUTE));
+        assertFalse(Feeds.lastMinuteStarts(Feeds.MINUTE + 500, 15 * Feeds.MINUTE));
+        assertFalse("back with 30 seconds left: that would be wrong", Feeds.lastMinuteStarts(30_000, 15 * Feeds.MINUTE));
+        assertFalse("not for a tiny allowance", Feeds.lastMinuteStarts(Feeds.MINUTE - 500, 2 * Feeds.MINUTE));
+    }
+
+    // Beta 4 and older stored only a switch and the minutes.
+    @Test
+    public void olderSettingsStay() {
+        app.getSharedPreferences(Feeds.PREFS, Context.MODE_PRIVATE).edit().putBoolean("blockReels", false)
+                .putInt("blockShortsMinutes", 45).commit();
+        assertEquals(Feeds.FREE, Feeds.rule(app, Feeds.Feed.REELS));
+        assertEquals(45, Feeds.rule(app, Feeds.Feed.SHORTS));
+    }
+
     @Test
     public void saysWhenBirdyBlocksToo() {
         services(BIRDY + ":" + SERVICE);
@@ -265,7 +416,7 @@ public class StoppTest {
         Intent reels = new Intent().putExtra(BlockActivity.FEED, "REELS");
         BlockActivity b = Robolectric.buildActivity(BlockActivity.class, reels).setup().get();
         assertEquals("Reels stay shut.", ((TextView) b.findViewById(R.id.block_title)).getText().toString());
-        Feeds.setAllowedMinutes(app, Feeds.Feed.REELS, 15);
+        Feeds.setRule(app, Feeds.Feed.REELS, 15);
         b = Robolectric.buildActivity(BlockActivity.class, reels).setup().get();
         assertEquals("Enough Reels for today.", ((TextView) b.findViewById(R.id.block_title)).getText().toString());
         assertEquals("Your 15 minutes are up. You get more tomorrow.",

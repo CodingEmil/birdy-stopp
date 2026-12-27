@@ -22,6 +22,14 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/menu_note"
+        style="@style/Stopp.Row"
+        android:layout_marginTop="12dp">
+
+        <TextView style="@style/Stopp.Label" android:text="@string/menu_note" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/menu_privacy"
         style="@style/Stopp.Row"
         android:layout_marginTop="12dp">

@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/sheet"
+    android:defaultFocusHighlightEnabled="false"
     android:focusableInTouchMode="true"
     android:orientation="vertical"
     android:paddingHorizontal="24dp"
@@ -45,7 +46,8 @@
             style="@style/Stopp.Button.Quiet"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:visibility="gone" />
 
         <Button
             android:id="@+id/sheet_main"

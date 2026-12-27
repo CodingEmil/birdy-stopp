@@ -41,4 +41,12 @@
         <RadioButton android:id="@+id/choice_60" style="@style/Stopp.Chip"  />
         <RadioButton android:id="@+id/choice_own" style="@style/Stopp.Chip" />
     </RadioGroup>
+
+    <!-- Only when tomorrow is different from today. -->
+    <TextView
+        android:id="@+id/feed_tomorrow"
+        style="@style/Stopp.Text"
+        android:layout_marginTop="12dp"
+        android:textSize="15sp"
+        android:visibility="gone" />
 </LinearLayout>

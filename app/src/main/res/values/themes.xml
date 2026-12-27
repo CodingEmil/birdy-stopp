@@ -87,7 +87,7 @@
     <style name="Stopp.Button.Link">
         <item name="android:minHeight">48dp</item>
         <item name="android:background">@drawable/link</item>
-        <item name="android:textColor">@color/muted</item>
+        <item name="android:textColor">@color/link_text</item>
         <item name="android:textSize">16sp</item>
     </style>
 

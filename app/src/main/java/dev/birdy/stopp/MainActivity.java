@@ -22,6 +22,7 @@ public class MainActivity extends Activity {
     private static final int[] CHOICES = {R.id.choice_0, R.id.choice_15, R.id.choice_30, R.id.choice_60};
     private static final int[] MINUTES = {0, 15, 30, 60};
     private static final int STEP = 5, FIRST_OWN = 10; // a time of one's own
+    static final int WAIT_SECONDS = 10; // before "just today": long enough to think, shorter than switching the service off
 
     private Feeds.Feed changed; // the feed changed last on this screen: the figure shows that one
     private Sheet sheet; // the last pop-up shown
@@ -41,6 +42,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         render();
+        if (Feeds.serviceOn(this) && !Feeds.askedForNote(this) && (sheet == null || !sheet.isShowing())) askNote();
     }
 
     @Override
@@ -59,7 +61,7 @@ public class MainActivity extends Activity {
         for (int i = 0; i < CHOICES.length; i++) {
             int minutes = MINUTES[i];
             RadioButton choice = tile.findViewById(CHOICES[i]);
-            choice.setOnClickListener(v -> choose(feed, true, minutes));
+            choice.setOnClickListener(v -> choose(feed, minutes));
             if (minutes == 0) continue; // has its word in the layout
             choice.setText(number(minutes));
             choice.setContentDescription(perDay(minutes));
@@ -74,17 +76,70 @@ public class MainActivity extends Activity {
 
     private String perDay(int minutes) { return getResources().getQuantityString(R.plurals.minutes_a_day, minutes, minutes); }
 
-    private void choose(Feeds.Feed feed, boolean blocked, int minutes) {
-        Feeds.setBlocked(this, feed, blocked);
-        if (blocked) Feeds.setAllowedMinutes(this, feed, minutes);
+    // Less applies at once. More is asked about first, once the service runs and the limit is no longer brand new.
+    private void choose(Feeds.Feed feed, int rule) {
+        int now = Feeds.rule(this, feed);
+        if (Feeds.raises(now, rule) && Feeds.serviceOn(this) && Feeds.settled(this, feed)) {
+            render(); // the old choice stays until the answer
+            askRaise(feed, now, rule);
+            return;
+        }
+        if (rule == now) Feeds.keepUsual(this, feed); // tapped what is on already: no change tomorrow either
+        else if (Feeds.settled(this, feed) && Feeds.raises(Feeds.usual(this, feed), rule)) Feeds.setRuleForToday(this, feed, rule); // less of an exception is still one
+        else Feeds.setRule(this, feed, rule);
+        changed(feed);
+    }
+
+    private void changed(Feeds.Feed feed) {
         changed = feed;
         render();
     }
 
+    // The weak moment. Nothing is locked: the limit can go up from tomorrow, or for today after a short wait.
+    private void askRaise(Feeds.Feed feed, int now, int rule) {
+        Sheet ask = new Sheet(this, rule == Feeds.FREE ? getString(R.string.raise_title_free, feed.label)
+                : getResources().getQuantityString(R.plurals.raise_title, rule, feed.label, rule), R.layout.sheet_raise);
+        showNote(ask.findViewById(R.id.note_label), ask.findViewById(R.id.note));
+        show(ask.main(now == 0 ? getString(R.string.raise_keep_shut) : getString(R.string.raise_keep, now), () -> {})
+                .quiet(getString(R.string.raise_tomorrow), () -> {
+                    Feeds.setRuleFromTomorrow(this, feed, rule);
+                    changed(feed);
+                })
+                .linkAfter(WAIT_SECONDS, R.string.raise_today_wait, R.string.raise_today, () -> {
+                    Feeds.setRuleForToday(this, feed, rule);
+                    changed(feed);
+                }));
+    }
+
+    static void showNote(TextView label, TextView view) {
+        String note = Feeds.note(view.getContext());
+        int visible = note.isEmpty() ? View.GONE : View.VISIBLE;
+        label.setVisibility(visible);
+        view.setVisibility(visible);
+        view.setText(note);
+    }
+
+    // Asked once, after the service was switched on; later it is in the menu.
+    private void askNote() {
+        Sheet ask = new Sheet(this, getString(R.string.note_title), R.layout.sheet_note);
+        ask.setOnCancelListener(d -> Feeds.setAskedForNote(this)); // only an answer counts, not a rotated screen
+        EditText input = ask.findViewById(R.id.note_input);
+        String old = Feeds.note(this);
+        input.setText(old);
+        input.setSelection(old.length());
+        show(ask.quiet(getString(old.isEmpty() ? R.string.note_skip : R.string.cancel), () -> Feeds.setAskedForNote(this))
+                .main(getString(R.string.save), () -> Feeds.setNote(this, input.getText().toString())));
+    }
+
     private void render() {
         boolean on = Feeds.serviceOn(this);
+        if (on) Feeds.start(this);
+        boolean back = !on && Feeds.started(this); // it ran before: no first steps again, only the way back
         show(R.id.running, on);
         show(R.id.setup, !on);
+        ((TextView) findViewById(R.id.setup_title)).setText(back ? R.string.off_title : R.string.setup_title);
+        ((TextView) findViewById(R.id.setup_text)).setText(back ? R.string.off_text : R.string.setup_text);
+        ((TextView) findViewById(R.id.action)).setText(back ? R.string.off_action : R.string.setup_action);
         show(R.id.restricted, !fromPlay());
         show(R.id.birdy_too, Feeds.birdyOn(this));
         renderFigure();
@@ -152,6 +207,13 @@ public class MainActivity extends Activity {
         ((TextView) tile.findViewById(R.id.feed_left)).setText(
                 !blocked ? getString(R.string.feed_free) : minutes == 0 ? ""
                 : left == 0 ? getString(R.string.feed_used_up) : getString(R.string.feed_left, left));
+
+        int tomorrow = Feeds.tomorrow(this, feed);
+        TextView next = tile.findViewById(R.id.feed_tomorrow);
+        next.setVisibility(tomorrow == Feeds.rule(this, feed) ? View.GONE : View.VISIBLE);
+        next.setText(tomorrow == Feeds.FREE ? getString(R.string.tomorrow_free)
+                : tomorrow == 0 ? getString(R.string.tomorrow_none)
+                : getResources().getQuantityString(R.plurals.tomorrow_minutes, tomorrow, tomorrow));
     }
 
     private void show(Sheet next) {
@@ -169,10 +231,10 @@ public class MainActivity extends Activity {
         input.setOnFocusChangeListener((v, typing) -> ask.findViewById(R.id.sheet_link).setVisibility(typing ? View.GONE : View.VISIBLE));
         ask.findViewById(R.id.minutes_less).setOnClickListener(v -> step(input, -STEP));
         ask.findViewById(R.id.minutes_more).setOnClickListener(v -> step(input, STEP));
-        show(ask.buttons(R.string.cancel, R.string.save, () -> {
+        show(ask.quiet(getString(R.string.cancel), () -> {}).main(getString(R.string.save), () -> {
             int minutes = typed(input);
-            if (minutes >= 0) choose(feed, true, minutes); // empty: keep what was set
-        }).link(R.string.own_free, () -> choose(feed, false, 0)));
+            if (minutes >= 0) choose(feed, minutes); // empty: keep what was set
+        }).link(getString(R.string.own_free), () -> choose(feed, Feeds.FREE)));
     }
 
     // The number in the field, -1 if there is none.
@@ -201,6 +263,7 @@ public class MainActivity extends Activity {
             if (on) open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
             else disclose();
         });
+        menu.onClick(R.id.menu_note, this::askNote);
         menu.onClick(R.id.menu_privacy, this::openPrivacy);
         show(menu);
     }
@@ -213,7 +276,8 @@ public class MainActivity extends Activity {
 
     private void explainRestricted() {
         show(new Sheet(this, getString(R.string.restricted_title), R.layout.sheet_restricted)
-                .buttons(R.string.close, R.string.restricted_open, () -> open(new Intent(
+                .quiet(getString(R.string.close), () -> {})
+                .main(getString(R.string.restricted_open), () -> open(new Intent(
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)))));
     }
 
@@ -221,8 +285,9 @@ public class MainActivity extends Activity {
     // it never does, and a choice. Google Play requires this "prominent disclosure" before the grant.
     private void disclose() {
         show(new Sheet(this, getString(R.string.disclosure_title), R.layout.sheet_disclosure)
-                .buttons(R.string.decline, R.string.agree, () -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)))
-                .link(R.string.privacy, this::openPrivacy));
+                .quiet(getString(R.string.decline), () -> {})
+                .main(getString(R.string.agree), () -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)))
+                .link(getString(R.string.privacy), this::openPrivacy));
     }
 
     private void openPrivacy() {

@@ -24,6 +24,8 @@ HOW IT WORKS
 • Block Shorts and Reels separately
 • If you like, a time per day, e.g. 15 minutes
 • The minutes left stand big in the app and run along as a thin bar
+• Want more time? A higher limit starts tomorrow, or just for today after a short wait
+• Write down what you want the time for, and see it when it is hard to stop
 • Closes blocked short videos in the picture-in-picture window too
 
 PRIVATE
@@ -59,6 +61,8 @@ SO FUNKTIONIERT ES
 • Shorts und Reels getrennt sperren
 • Auf Wunsch eine Zeit am Tag, z. B. 15 Minuten
 • Eine dünne Leiste zeigt, wie viel davon noch übrig ist
+• Mehr Zeit? Ein höheres Limit gilt ab morgen, oder nach kurzem Warten nur für heute
+• Schreib auf, wofür du die Zeit willst, und lies es, wenn Aufhören schwerfällt
 • Schließt gesperrte Kurzvideos auch im Bild-im-Bild-Fenster
 
 PRIVAT
@@ -76,5 +80,5 @@ Birdy Stop gehört nicht zu YouTube, Google, Instagram oder Meta und wird von ih
 |---|---|
 | `icon-512.png` | App-Symbol |
 | `feature-1024x500.png` | Vorstellungsgrafik |
-| `screenshot-1-…` bis `screenshot-5-…` | Screenshots für Telefon, in dieser Reihenfolge (1344 × 2992, Pixel 10 Pro XL) |
+| `screenshot-1-…` bis `screenshot-6-…` | Screenshots für Telefon, in dieser Reihenfolge (1344 × 2992, Pixel 10 Pro XL) |
 | `9x16/screenshot-…` | dieselben in 1080 × 1920, falls die Console genau 9:16 verlangt |

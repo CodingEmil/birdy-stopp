@@ -24,7 +24,7 @@
     <string name="disclosure_does_title">Was sie tut</string>
     <string name="disclosure_does">Birdy Stop nutzt die Android-Bedienungshilfe (AccessibilityService), um Shorts und Reels zu erkennen und zu verlassen. Sie ist nur in YouTube und Instagram aktiv und prüft dort nur, ob der Shorts- bzw. Reels-Player offen ist, auch im kleinen Bild-im-Bild-Fenster. Ist er gesperrt, drückt Birdy Stop für dich „Zurück“, bei Bedarf auch „Home“, und zeigt seine Sperrseite. Ein Bild-im-Bild-Fenster zieht es auf „Schließen“.</string>
     <string name="disclosure_never_title">Was sie nicht tut</string>
-    <string name="disclosure_never">Birdy Stop liest keine Texte, Kommentare, Nachrichten oder Eingaben und schaut in keine anderen Apps. Gespeichert wird nur, wie lange Shorts und Reels heute liefen, und nur auf diesem Gerät. Übertragen wird nichts.</string>
+    <string name="disclosure_never">Birdy Stop liest keine Texte, Kommentare, Nachrichten oder Eingaben und schaut in keine anderen Apps. Festgehalten wird dort nur, wie lange Shorts und Reels heute liefen, und nur auf diesem Gerät. Übertragen wird nichts.</string>
     <string name="disclosure_off_title">Du entscheidest</string>
     <string name="disclosure_off">Du kannst sie jederzeit in den Bedienungshilfen wieder ausschalten.</string>
     <string name="decline">Ablehnen</string>
@@ -61,6 +61,26 @@
     <string name="notice_none">%s sind gesperrt.</string>
     <string name="notice_time">%s sind für heute um.</string>
 
+    <string name="notice_last_minute">Noch eine Minute %s.</string>
+    <string name="off_title">Gerade aus.</string>
+    <string name="off_text">Deine Limits sind noch da. Schalte die Bedienungshilfe wieder ein, dann gelten sie wieder.</string>
+    <string name="off_action">Wieder einschalten</string>
+    <string name="menu_note">Wofür du die Zeit willst</string>
+    <string name="note_title">Wofür willst du die Zeit?</string>
+    <string name="note_text">Birdy Stop erinnert dich daran, wenn die Zeit um ist. In deinen Worten, nur auf diesem Handy.</string>
+    <string name="note_hint">Vor Mitternacht schlafen</string>
+    <string name="note_skip">Überspringen</string>
+    <string name="note_label">Dafür willst du die Zeit:</string>
+    <string name="raise_title_free">%s nicht mehr sperren?</string>
+    <string name="raise_text">Mehr Zeit gibt es ab morgen. Brauchst du sie jetzt, nimm sie nur für heute: Morgen ist alles wieder wie vorher.</string>
+    <string name="raise_keep">Bei %d bleiben</string>
+    <string name="raise_keep_shut">Zu lassen</string>
+    <string name="raise_tomorrow">Ab morgen</string>
+    <string name="raise_today_wait">Nur heute, in %d s</string>
+    <string name="raise_today">Nur heute</string>
+    <string name="tomorrow_free">Ab morgen ohne Sperre</string>
+    <string name="tomorrow_none">Morgen wieder zu</string>
+
     <plurals name="minutes_a_day">
         <item quantity="one">%d Minute am Tag</item>
         <item quantity="other">%d Minuten am Tag</item>
@@ -72,5 +92,13 @@
     <plurals name="block_text_time" tools:ignore="ImpliedQuantity">
         <item quantity="one">Deine Minute ist um. Morgen hast du wieder eine.</item>
         <item quantity="other">Deine %d Minuten sind um. Morgen hast du wieder welche.</item>
+    </plurals>
+    <plurals name="raise_title">
+        <item quantity="one">%1$s auf %2$d Minute erhöhen?</item>
+        <item quantity="other">%1$s auf %2$d Minuten erhöhen?</item>
+    </plurals>
+    <plurals name="tomorrow_minutes">
+        <item quantity="one">Morgen: %d Minute</item>
+        <item quantity="other">Morgen: %d Minuten</item>
     </plurals>
 </resources>

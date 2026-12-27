@@ -27,6 +27,19 @@
             android:layout_marginTop="24dp"
             android:textSize="20sp" />
 
+        <!-- What the user wants the time for, if they said so. -->
+        <TextView
+            android:id="@+id/note_label"
+            style="@style/Stopp.Text"
+            android:layout_marginTop="32dp"
+            android:text="@string/note_label" />
+
+        <TextView
+            android:id="@+id/note"
+            style="@style/Stopp.Head"
+            android:layout_marginTop="6dp"
+            android:textSize="28sp" />
+
         <Space
             android:layout_width="0dp"
             android:layout_height="0dp"

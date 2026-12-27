@@ -50,37 +50,110 @@ final class Feeds {
         return null;
     }
 
-    // On from the start: whoever installs this app wants it. Nothing happens before the accessibility service is on.
-    static boolean blocked(Context context, Feed feed) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(feed.pref, true);
-    }
-
-    static void setBlocked(Context context, Feed feed, boolean on) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(feed.pref, on).apply();
-    }
-
-    // Minutes a day the feed may play before the app leaves it; 0 leaves it right away. Any other time can be typed in.
+    // A feed's rule is one number: the minutes a day it may play, 0 leaves it right away, FREE does not block it.
+    // Three of them can be stored: the usual one, one that replaces it from a later day on, and an exception for one day.
+    // Closed from the start: whoever installs this app wants it. Nothing happens before the accessibility service is on.
+    static final int FREE = -1;
     static final int MAX_MINUTES = 24 * 60;
     static final long MINUTE = 60_000;
     private static final String USED = "feeds_used"; // own file: written every second while a feed plays
 
-    static int allowedMinutes(Context context, Feed feed) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(feed.pref + "Minutes", 0);
+    private static SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    static void setAllowedMinutes(Context context, Feed feed, int minutes) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(feed.pref + "Minutes", minutes).apply();
+    private static long today() { return LocalDate.now().toEpochDay(); }
+
+    // What counts today.
+    static int rule(Context context, Feed feed) {
+        SharedPreferences p = prefs(context);
+        return p.getLong(feed.pref + "OnlyDay", -1) == today() ? p.getInt(feed.pref + "OnlyRule", 0) : usual(context, feed);
     }
+
+    // What counts on a day without an exception.
+    static int usual(Context context, Feed feed) {
+        SharedPreferences p = prefs(context);
+        if (today() >= p.getLong(feed.pref + "NextDay", Long.MAX_VALUE)) return p.getInt(feed.pref + "NextRule", 0);
+        return p.getBoolean(feed.pref, true) ? p.getInt(feed.pref + "Minutes", 0) : FREE;
+    }
+
+    static int tomorrow(Context context, Feed feed) {
+        SharedPreferences p = prefs(context);
+        return p.contains(feed.pref + "NextDay") ? p.getInt(feed.pref + "NextRule", 0) : usual(context, feed);
+    }
+
+    // From now on, every day. Drops an exception and a change that was still to come.
+    static void setRule(Context context, Feed feed, int rule) {
+        store(prefs(context).edit(), feed, rule).remove(feed.pref + "OnlyDay").remove(feed.pref + "OnlyRule")
+                .putLong(feed.pref + "SetAt", System.currentTimeMillis()).apply();
+    }
+
+    static void setRuleFromTomorrow(Context context, Feed feed, int rule) {
+        store(prefs(context).edit(), feed, usual(context, feed))
+                .putLong(feed.pref + "NextDay", today() + 1).putInt(feed.pref + "NextRule", rule).apply();
+    }
+
+    // Drops a change that was still to come.
+    static void keepUsual(Context context, Feed feed) {
+        store(prefs(context).edit(), feed, usual(context, feed)).apply();
+    }
+
+    static void setRuleForToday(Context context, Feed feed, int rule) {
+        prefs(context).edit().putLong(feed.pref + "OnlyDay", today()).putInt(feed.pref + "OnlyRule", rule).apply();
+    }
+
+    private static SharedPreferences.Editor store(SharedPreferences.Editor editor, Feed feed, int rule) {
+        return editor.putBoolean(feed.pref, rule != FREE).putInt(feed.pref + "Minutes", Math.max(0, rule))
+                .remove(feed.pref + "NextDay").remove(feed.pref + "NextRule");
+    }
+
+    static boolean raises(int from, int to) {
+        return from != FREE && (to == FREE || to > from);
+    }
+
+    // Someone still trying things out changes the minutes freely: right after switching the service on for the first
+    // time and right after setting them.
+    static final long TRYING = 10 * MINUTE;
+
+    static boolean settled(Context context, Feed feed) {
+        long since = Math.max(prefs(context).getLong(STARTED, Long.MAX_VALUE), prefs(context).getLong(feed.pref + "SetAt", 0));
+        long now = System.currentTimeMillis();
+        return since != Long.MAX_VALUE && (now - since >= TRYING || now < since);
+    }
+
+    // The service has run on this phone, now or earlier.
+    private static final String STARTED = "startedAt";
+
+    static boolean started(Context context) { return prefs(context).contains(STARTED); }
+
+    static void start(Context context) {
+        if (!started(context)) prefs(context).edit().putLong(STARTED, System.currentTimeMillis()).apply();
+    }
+
+    // What the user wants the time for, in their own words; empty if they did not say.
+    static String note(Context context) { return prefs(context).getString("note", ""); }
+
+    static void setNote(Context context, String note) {
+        prefs(context).edit().putString("note", note.trim().replaceAll("\\s+", " ")).putBoolean("noteAsked", true).apply();
+    }
+
+    static boolean askedForNote(Context context) { return prefs(context).getBoolean("noteAsked", false); }
+
+    static void setAskedForNote(Context context) { prefs(context).edit().putBoolean("noteAsked", true).apply(); }
+
+    static boolean blocked(Context context, Feed feed) { return rule(context, feed) != FREE; }
+
+    static int allowedMinutes(Context context, Feed feed) { return Math.max(0, rule(context, feed)); }
 
     // Time spent in the feed's player today; starts again at 0 each day.
     static long usedTodayMs(Context context, Feed feed) {
         SharedPreferences used = context.getSharedPreferences(USED, Context.MODE_PRIVATE);
-        return used.getLong(feed.pref + "Day", -1) == LocalDate.now().toEpochDay() ? used.getLong(feed.pref + "Ms", 0) : 0;
+        return used.getLong(feed.pref + "Day", -1) == today() ? used.getLong(feed.pref + "Ms", 0) : 0;
     }
 
     static void addUsed(Context context, Feed feed, long ms) {
         context.getSharedPreferences(USED, Context.MODE_PRIVATE).edit()
-                .putLong(feed.pref + "Day", LocalDate.now().toEpochDay())
+                .putLong(feed.pref + "Day", today())
                 .putLong(feed.pref + "Ms", usedTodayMs(context, feed) + ms)
                 .apply();
     }
@@ -94,6 +167,12 @@ final class Feeds {
     static int minutesLeft(Context context, Feed feed) {
         long left = allowedMinutes(context, feed) * MINUTE - usedTodayMs(context, feed);
         return (int) Math.max(0, (left + MINUTE - 1) / MINUTE);
+    }
+
+    // The moment to say that the last minute runs. Only then: whoever comes back with less left sees it on the bar. Short
+    // allowances go without.
+    static boolean lastMinuteStarts(long left, long allowed) {
+        return allowed >= 5 * MINUTE && left <= MINUTE && left > MINUTE - 10_000;
     }
 
     // The player fills most of the screen; a small preview of the feed (e.g. the Shorts shelf on YouTube's home)

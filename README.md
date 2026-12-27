@@ -3,10 +3,12 @@
 Blocks YouTube Shorts and Instagram Reels. YouTube and Instagram themselves keep working.
 
 <p align="center">
-  <img src="docs/images/app.png" width="90%" alt="Three screens: the setup, 11 minutes of Reels left, and the block screen “Enough Reels for today.”">
+  <img src="docs/images/app.png" width="90%" alt="Three screens: 11 minutes of Reels left, the question before a limit goes up, and the block screen “Enough Reels for today.”">
 </p>
 
 - **Right away or after your time:** Shorts and Reels each get their own minutes a day, or none at all.
+- **More time? Sleep on it:** A lower limit applies at once, a higher one from tomorrow, or just for today after a short wait.
+- **Your own reminder:** What you want the time for, in your words, on the block screen.
 - **Time left at a glance:** big in the app, and as a thin bar while Shorts or Reels play.
 - **Picture-in-picture too:** closes blocked short videos in the small window.
 - **Private:** not a single permission, no internet access, no account, no tracking. About 100 KB.

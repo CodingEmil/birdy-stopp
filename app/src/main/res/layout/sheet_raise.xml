@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- The user's own words first, if there are any. -->
+    <TextView
+        android:id="@+id/note_label"
+        style="@style/Stopp.Text.Small"
+        android:text="@string/note_label" />
+
+    <TextView
+        android:id="@+id/note"
+        style="@style/Stopp.Head"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="20dp"
+        android:textSize="28sp" />
+
+    <TextView style="@style/Stopp.Text" android:text="@string/raise_text" />
+</LinearLayout>

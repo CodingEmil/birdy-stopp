@@ -38,7 +38,13 @@ public class FeedService extends AccessibilityService {
     private TextView notice;
     private Feeds.Feed watched; // the feed that played at the last look, while its allowance lasts
     private long watchedAt;
+    private long warned; // end of the allowance the last-minute notice was for
     final TimeBar.Overlay bar = new TimeBar.Overlay(this);
+
+    @Override
+    protected void onServiceConnected() {
+        Feeds.start(this);
+    }
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
@@ -138,7 +144,12 @@ public class FeedService extends AccessibilityService {
         watchedAt = now;
         if (fullScreen) {
             long allowed = Feeds.allowedMinutes(this, feed) * Feeds.MINUTE;
-            bar.show(System.currentTimeMillis() + allowed - Feeds.usedTodayMs(this, feed), allowed);
+            long left = allowed - Feeds.usedTodayMs(this, feed), end = System.currentTimeMillis() + left;
+            bar.show(end, allowed);
+            if (Feeds.lastMinuteStarts(left, allowed) && Math.abs(end - warned) > Feeds.MINUTE) {
+                warned = end;
+                showNotice(getString(R.string.notice_last_minute, feed.label));
+            }
         } else {
             bar.hide();
         }

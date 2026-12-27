@@ -51,6 +51,7 @@ public class BlockActivity extends Activity {
         ((TextView) findViewById(R.id.block_text)).setText(
                 minutes == 0 ? getString(R.string.block_text_none, feed.app)
                 : getResources().getQuantityString(R.plurals.block_text_time, minutes, minutes));
+        MainActivity.showNote(findViewById(R.id.note_label), findViewById(R.id.note));
     }
 
     private void goHome() {

@@ -1,6 +1,6 @@
 # Privacy policy for Birdy Stop
 
-As of 26 December 2026 · [Deutsch](#datenschutzerklärung-für-birdy-stopp)
+As of 27 December 2026 · [Deutsch](#datenschutzerklärung-für-birdy-stopp)
 
 Birdy Stop is an Android app (package `birdy.stop`) that blocks YouTube Shorts and Instagram Reels.
 
@@ -8,7 +8,9 @@ Birdy Stop is an Android app (package `birdy.stop`) that blocks YouTube Shorts a
 
 ## What Birdy Stop stores on your device
 
-- Your settings: whether Shorts and Reels are blocked, and how many minutes a day are allowed.
+- Your settings: whether Shorts and Reels are blocked, and how many minutes a day are allowed, including a change for tomorrow or an exception for today, and when you last changed them.
+- When the accessibility service first ran.
+- What you want the time for, if you write it down. Birdy Stop only shows it to you.
 - How long the Shorts player and the Reels player were open on the last day of use, one number each. This happens only if you allow a time per day. Birdy Stop does not learn which videos played.
 
 This data is kept in the app's private storage. As with any app, Android's device backup (if you turned it on) may save it in your Google account. When you uninstall Birdy Stop, it is deleted from the device.
@@ -34,7 +36,7 @@ Email: e43399274@gmail.com
 
 # Datenschutzerklärung für Birdy Stop
 
-Stand: 26. Dezember 2026
+Stand: 27. Dezember 2026
 
 Birdy Stop ist eine Android-App (Paket `birdy.stop`), die YouTube Shorts und Instagram Reels sperrt.
 
@@ -42,7 +44,9 @@ Birdy Stop ist eine Android-App (Paket `birdy.stop`), die YouTube Shorts und Ins
 
 ## Was Birdy Stop auf deinem Gerät speichert
 
-- Deine Einstellungen: ob Shorts und Reels gesperrt sind und wie viele Minuten am Tag erlaubt sind.
+- Deine Einstellungen: ob Shorts und Reels gesperrt sind und wie viele Minuten am Tag erlaubt sind, auch eine Änderung für morgen oder eine Ausnahme für heute, und wann du sie zuletzt geändert hast.
+- Wann die Bedienungshilfe zum ersten Mal lief.
+- Wofür du die Zeit willst, falls du es aufschreibst. Birdy Stop zeigt es nur dir.
 - Wie lange der Shorts- und der Reels-Player am letzten Tag der Nutzung offen war, je eine Zahl. Das passiert nur, wenn du eine Zeit am Tag erlaubst. Welche Videos liefen, erfährt Birdy Stop nicht.
 
 Diese Daten liegen im privaten Speicher der App. Wie bei jeder App kann die Gerätesicherung von Android (falls du sie eingeschaltet hast) sie in deinem Google-Konto sichern. Deinstallierst du Birdy Stop, werden sie vom Gerät gelöscht.

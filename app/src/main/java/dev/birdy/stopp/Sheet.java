@@ -47,22 +47,33 @@ final class Sheet extends Dialog {
         });
     }
 
-    Sheet buttons(int quiet, int main, Runnable onMain) {
-        findViewById(R.id.sheet_buttons).setVisibility(View.VISIBLE);
-        set(R.id.sheet_quiet, quiet, () -> {});
-        set(R.id.sheet_main, main, onMain);
+    Sheet quiet(CharSequence text, Runnable action) { return set(R.id.sheet_quiet, text, action); }
+
+    Sheet main(CharSequence text, Runnable action) { return set(R.id.sheet_main, text, action); }
+
+    Sheet link(CharSequence text, Runnable action) { return set(R.id.sheet_link, text, action); }
+
+    // Like link(), but it can be tapped only after some seconds, and counts them down.
+    Sheet linkAfter(int seconds, int waiting, int ready, Runnable action) {
+        link("", action);
+        countDown(findViewById(R.id.sheet_link), seconds, waiting, ready);
         return this;
     }
 
-    Sheet link(int text, Runnable onLink) {
-        findViewById(R.id.sheet_link).setVisibility(View.VISIBLE);
-        set(R.id.sheet_link, text, onLink);
-        return this;
+    private void countDown(Button link, int seconds, int waiting, int ready) {
+        boolean done = seconds <= 0;
+        link.setEnabled(done);
+        link.setText(done ? getContext().getString(ready) : getContext().getString(waiting, seconds));
+        if (!done) link.postDelayed(() -> countDown(link, seconds - 1, waiting, ready), 1_000);
     }
 
-    private void set(int id, int text, Runnable action) {
-        ((Button) findViewById(id)).setText(text);
+    private Sheet set(int id, CharSequence text, Runnable action) {
+        Button button = findViewById(id);
+        button.setText(text);
+        button.setVisibility(View.VISIBLE);
+        if (id != R.id.sheet_link) findViewById(R.id.sheet_buttons).setVisibility(View.VISIBLE);
         onClick(id, action);
+        return this;
     }
 
     void onClick(int id, Runnable action) {
