@@ -1,0 +1,40 @@
+name: Play listing
+
+# Started by hand: puts the English texts of docs/play/listing.md and the screenshots of docs/play/9x16 into the store
+# listing. Google reviews the change before it shows.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the listing
+        env:
+          KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          APP: birdy.stop
+          LANGUAGE_TAG: en-US
+        run: |
+          token=$(.github/scripts/play-token.sh); echo "::add-mask::$token"
+          api() { curl -sS --fail-with-body -H "Authorization: Bearer $token" "$@"; }
+          base=https://androidpublisher.googleapis.com
+          app=androidpublisher/v3/applications/$APP
+          # The first three code blocks: name, short and full description.
+          python3 - > listing.json <<'PY'
+          import json, os, re
+          title, short, full = re.findall(r"```\n(.*?)\n```", open("docs/play/listing.md").read(), re.S)[:3]
+          assert len(title) <= 30 and len(short) <= 80 and len(full) <= 4000
+          print(json.dumps({"language": os.environ["LANGUAGE_TAG"], "title": title, "shortDescription": short, "fullDescription": full}))
+          PY
+          edit=$(api -X POST -H "Content-Length: 0" "$base/$app/edits" | jq -er .id)
+          api -X PUT -H "Content-Type: application/json" -d @listing.json "$base/$app/edits/$edit/listings/$LANGUAGE_TAG" | jq -r .title
+          images=$app/edits/$edit/listings/$LANGUAGE_TAG/phoneScreenshots
+          api -X DELETE "$base/$images" > /dev/null
+          for f in docs/play/9x16/screenshot-*.png; do
+            api -X POST -H "Content-Type: image/png" --data-binary "@$f" "$base/upload/$images?uploadType=media" | jq -r '.image.id'
+          done
+          api -X POST -H "Content-Length: 0" "$base/$app/edits/$edit:commit" | jq -r '"committed \(.id)"'
